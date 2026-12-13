@@ -1,0 +1,6192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>微电子2025培养方案 · 学分计算</title>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --text: #1f2937;
+      --muted: #667085;
+      --muted-light: #98a2b3;
+      --border: #e3e7eb;
+      --border-strong: #d0d5dd;
+      --accent: #0f5a57;
+      --accent-soft: #e9f5f3;
+      --blue: #2563eb;
+      --blue-soft: #edf3ff;
+      --green: #16803c;
+      --green-soft: #eaf7ef;
+      --amber: #b45f06;
+      --amber-soft: #fff5e8;
+      --red: #b42318;
+      --shadow: 0 2px 10px rgba(31, 41, 55, 0.05);
+      --radius: 14px;
+      --radius-lg: 18px;
+      --header-height: 64px;
+      --font: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+        "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 150px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background: var(--bg);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    select {
+      cursor: pointer;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-height);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      width: min(1180px, calc(100% - 32px));
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .brand-copy span {
+      display: block;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+    }
+
+    .btn {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #fff;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 650;
+      transition:
+        border-color 150ms ease,
+        background 150ms ease,
+        color 150ms ease;
+    }
+
+    .btn:hover {
+      border-color: #aeb7c2;
+      background: #fbfcfd;
+    }
+
+    .btn:focus-visible,
+    .course-status button:focus-visible,
+    .filter-btn:focus-visible,
+    .nav-card:focus-visible,
+    .platform-header:focus-visible,
+    .module-summary:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.2);
+      outline-offset: 2px;
+    }
+
+    .btn.danger:hover {
+      border-color: #efc8c2;
+      background: #fff7f5;
+      color: var(--red);
+    }
+
+    .btn.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0 60px;
+    }
+
+    .overview {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .overview-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+    }
+
+    .overview h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    .overview-subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .total {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    .total strong {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .total span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .main-progress {
+      height: 12px;
+      display: flex;
+      overflow: hidden;
+      margin: 20px 0 16px;
+      border-radius: 999px;
+      background: #e9ecef;
+    }
+
+    .main-progress .done {
+      width: 0;
+      background: var(--green);
+    }
+
+    .main-progress .selected {
+      width: 0;
+      background: var(--blue);
+    }
+
+    .main-progress .planned {
+      width: 0;
+      background: #d29a42;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--border);
+    }
+
+    .stat {
+      padding: 12px 14px;
+      background: var(--surface-soft);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 3px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .stat-value small {
+      color: var(--muted-light);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .nav-section {
+      margin-top: 14px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .nav-card {
+      min-width: 0;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      text-align: left;
+      box-shadow: 0 1px 4px rgba(31, 41, 55, 0.03);
+      transition:
+        border-color 150ms ease,
+        transform 150ms ease,
+        box-shadow 150ms ease;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-1px);
+      border-color: #c5cdd6;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card.active {
+      border-color: var(--platform-color);
+      box-shadow:
+        0 0 0 2px color-mix(in srgb, var(--platform-color) 12%, transparent),
+        var(--shadow);
+      background: #fcfefe;
+    }
+
+    .nav-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-card-title {
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 750;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-card-value {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .nav-track {
+      display: block;
+      height: 6px;
+      overflow: hidden;
+      margin-top: 9px;
+      border-radius: 999px;
+      background: #eceff2;
+    }
+
+    .nav-fill {
+      display: block;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--platform-color, var(--accent));
+    }
+
+    .nav-fill[data-active="true"] {
+      min-width: 5px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: calc(var(--header-height) + 8px);
+      z-index: 30;
+      margin-top: 14px;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) 135px;
+      gap: 8px;
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search svg {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      width: 17px;
+      height: 17px;
+      color: var(--muted-light);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field:focus {
+      outline: 0;
+      border-color: #82aaf4;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .search .field {
+      padding-left: 37px;
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      gap: 7px;
+    }
+
+    .map-shell {
+      margin-top: 14px;
+    }
+
+    .map-toolbar {
+      margin-top: 0;
+    }
+
+    .map-toolbar-row {
+      grid-template-columns: minmax(200px, 1fr) 135px auto;
+    }
+
+    .map-actions {
+      display: flex;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    .map-actions .btn {
+      white-space: nowrap;
+    }
+
+    .map-hint {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      color: var(--muted-light);
+      font-size: 9px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bar-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .bar-legend i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .bar-legend .completed {
+      background: var(--green);
+    }
+
+    .bar-legend .selected {
+      background: var(--blue);
+    }
+
+    .bar-legend .planned {
+      background: #d29a42;
+    }
+
+    .bar-completed {
+      background: var(--green);
+    }
+
+    .bar-selected {
+      background: var(--blue);
+    }
+
+    .bar-planned {
+      background: #d29a42;
+    }
+
+    .course-panel-progress > span[data-active="true"],
+    .child-card-bar > span[data-active="true"] {
+      min-width: 3px;
+    }
+
+    .mindmap-viewport {
+      position: relative;
+      height: calc(100vh - 235px);
+      min-height: 600px;
+      margin-top: 10px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 1px 1px, #dfe4e8 1px, transparent 1px) 0 0 / 22px 22px,
+        #fbfcfc;
+      box-shadow: var(--shadow);
+      scrollbar-width: thin;
+      cursor: grab;
+      overscroll-behavior: contain;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-x pan-y;
+    }
+
+    .course-panel,
+    .course-panel * {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body.is-canvas-panning,
+    body.is-canvas-panning * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
+    .mindmap-viewport.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .mindmap-viewport.is-dragging .mind-node,
+    .mindmap-viewport.is-dragging .course-panel {
+      pointer-events: none;
+    }
+
+    .mindmap-canvas {
+      position: relative;
+      min-width: 1200px;
+    }
+
+    .mindmap-links {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .mindmap-links path {
+      fill: none;
+      stroke: #c6d0d7;
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .mindmap-links path.selected-path {
+      stroke: var(--path-color, #0f5a57);
+      stroke-width: 2.7;
+    }
+
+    .mindmap-links path.panel-path {
+      stroke: var(--path-color, #0f5a57);
+      stroke-width: 3;
+      stroke-dasharray: 7 5;
+    }
+
+    #mindmapNodes {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .mind-node {
+      --node-color: #0f5a57;
+      position: absolute;
+      display: flex;
+      min-height: 78px;
+      border: 1px solid #d6dce2;
+      border-left: 4px solid var(--node-color);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(31, 41, 55, 0.07);
+      cursor: pointer;
+      transition:
+        box-shadow 150ms ease,
+        border-color 150ms ease,
+        transform 150ms ease;
+    }
+
+    .mind-node:hover {
+      z-index: 4;
+      border-color: #b9c3cc;
+      box-shadow: 0 7px 20px rgba(31, 41, 55, 0.11);
+      transform: translateY(-1px);
+    }
+
+    .mind-node.selected {
+      z-index: 5;
+      border-color: var(--node-color);
+      box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--node-color) 15%, transparent),
+        0 8px 22px rgba(31, 41, 55, 0.13);
+    }
+
+    .mind-node.root {
+      border: 0;
+      background: #183b4b;
+      color: #fff;
+      box-shadow: 0 9px 26px rgba(24, 59, 75, 0.24);
+    }
+
+    .mind-node.platform {
+      background: #f9fcfc;
+    }
+
+    .mind-node-select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 30px 10px 11px;
+      border: 0;
+      border-radius: inherit;
+      background: transparent;
+      text-align: left;
+    }
+
+    .mind-node-kicker {
+      display: block;
+      color: var(--muted-light);
+      font-size: 8px;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+    }
+
+    .mind-node.root .mind-node-kicker {
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .mind-node-title {
+      display: block;
+      margin-top: 2px;
+      color: #25313d;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+
+    .mind-node.root .mind-node-title {
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .mind-node-meta {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 8px;
+      line-height: 1.35;
+    }
+
+    .mind-node-progress {
+      display: flex;
+      height: 5px;
+      overflow: hidden;
+      margin-top: 7px;
+      border-radius: 999px;
+      background: #e9edf0;
+    }
+
+    .mind-node-progress > span {
+      display: block;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .mind-node-progress > span[data-active="true"] {
+      min-width: 4px;
+    }
+
+    .mind-node.root .mind-node-progress {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .mind-node.root .mind-node-meta {
+      color: rgba(255, 255, 255, 0.66);
+    }
+
+    .mind-node-toggle {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      z-index: 2;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: #8c97a4;
+      font-size: 11px;
+    }
+
+    .mind-node-toggle:hover {
+      border-color: #dbe1e6;
+      background: #f2f4f6;
+      color: #475467;
+    }
+
+    .mind-node-toggle .tree-chevron {
+      transition: transform 150ms ease;
+    }
+
+    .mind-node.collapsed .mind-node-toggle .tree-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .course-panel {
+      --panel-color: #0f5a57;
+      position: absolute;
+      z-index: 3;
+      width: 560px;
+      max-height: 650px;
+      overflow: auto;
+      border: 1px solid #d5dce2;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(31, 41, 55, 0.13);
+      cursor: default;
+      scrollbar-width: thin;
+    }
+
+    .course-panel::before {
+      content: "";
+      position: absolute;
+      top: 92px;
+      left: -7px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: var(--panel-color);
+      box-shadow: 0 0 0 2px var(--panel-color);
+    }
+
+    .course-panel-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      padding: 15px 16px 13px;
+      border-top: 4px solid var(--panel-color);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+    }
+
+    .course-panel .breadcrumbs {
+      margin-bottom: 6px;
+    }
+
+    .course-panel-title-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .course-panel h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .course-panel-value {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    .course-panel-value strong {
+      display: block;
+      color: var(--panel-color);
+      font-size: 21px;
+      line-height: 1.1;
+    }
+
+    .course-panel-value span {
+      color: var(--muted-light);
+      font-size: 8px;
+    }
+
+    .course-panel-rule {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .course-panel-progress {
+      display: flex;
+      height: 7px;
+      overflow: hidden;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: #edf0f2;
+    }
+
+    .course-panel-progress span {
+      display: block;
+      height: 100%;
+      flex: 0 0 auto;
+    }
+
+    .course-panel-body {
+      padding: 12px;
+    }
+
+    .course-panel .course {
+      grid-template-columns: minmax(0, 1fr) 54px 245px;
+      gap: 10px;
+    }
+
+    .course-panel .course-columns {
+      grid-template-columns: minmax(0, 1fr) 54px 245px;
+      gap: 10px;
+    }
+
+    .course-panel .course-title > span:first-child {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(310px, 0.38fr) minmax(0, 0.62fr);
+      align-items: start;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .tree-panel {
+      position: sticky;
+      top: calc(var(--header-height) + 10px);
+      max-height: calc(100vh - var(--header-height) - 24px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .tree-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #fbfcfd;
+    }
+
+    .tree-panel-head strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .tree-panel-head span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted-light);
+      font-size: 9px;
+    }
+
+    .tree-actions {
+      display: flex;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .tree-action {
+      min-height: 30px;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .tree-action:hover {
+      border-color: var(--border-strong);
+      color: #344054;
+    }
+
+    .plan-tree {
+      max-height: calc(100vh - var(--header-height) - 90px);
+      overflow: auto;
+      padding: 12px;
+      scrollbar-width: thin;
+    }
+
+    .tree-root {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: #f3f6f6;
+      color: #344054;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .tree-root-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+    }
+
+    .tree-branch {
+      position: relative;
+    }
+
+    .tree-children {
+      display: none;
+      margin-left: 12px;
+      padding-left: 11px;
+      border-left: 1px solid #e2e7eb;
+    }
+
+    .tree-branch.is-open > .tree-children {
+      display: block;
+    }
+
+    .tree-row {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 4px;
+      min-height: 38px;
+      margin: 2px 0;
+      padding: 2px 5px 2px 2px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+
+    .tree-row:hover {
+      background: #f7f9fa;
+    }
+
+    .tree-row.selected {
+      border-color: color-mix(in srgb, var(--tree-color) 35%, #d7dde3);
+      background: color-mix(in srgb, var(--tree-color) 8%, #fff);
+    }
+
+    .tree-toggle {
+      width: 24px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted-light);
+      font-size: 12px;
+    }
+
+    .tree-toggle:hover {
+      background: #eef1f4;
+      color: #475467;
+    }
+
+    .tree-toggle.placeholder {
+      visibility: hidden;
+    }
+
+    .tree-toggle .tree-chevron {
+      transition: transform 150ms ease;
+    }
+
+    .tree-branch.is-open > .tree-row .tree-chevron {
+      transform: rotate(180deg);
+    }
+
+    .tree-select {
+      min-width: 0;
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+    }
+
+    .tree-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      color: #344054;
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .tree-label-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 auto;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: var(--tree-color, #c4ccd4);
+    }
+
+    .tree-label-dot.partial {
+      background: var(--amber);
+    }
+
+    .tree-label-dot.complete {
+      background: var(--green);
+    }
+
+    .tree-value {
+      flex: 0 0 auto;
+      color: var(--muted-light);
+      font-size: 8px;
+      font-weight: 600;
+    }
+
+    .tree-mini-progress {
+      grid-column: 2 / 4;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #edf0f2;
+    }
+
+    .tree-mini-progress span {
+      display: block;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--tree-color, var(--accent));
+    }
+
+    .tree-mini-progress span[data-active="true"] {
+      min-width: 4px;
+    }
+
+    .detail-panel {
+      min-width: 0;
+    }
+
+    .detail-panel .toolbar {
+      margin-top: 0;
+    }
+
+    .detail-card {
+      margin-top: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-head {
+      padding: 18px;
+      border-top: 4px solid var(--detail-color, var(--accent));
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      color: var(--muted-light);
+      font-size: 9px;
+    }
+
+    .breadcrumbs span {
+      white-space: nowrap;
+    }
+
+    .detail-title-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-rule {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .detail-progress-number {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    .detail-progress-number strong {
+      display: block;
+      color: var(--detail-color, var(--accent));
+      font-size: 23px;
+      line-height: 1.1;
+    }
+
+    .detail-progress-number span {
+      color: var(--muted-light);
+      font-size: 9px;
+    }
+
+    .detail-meter {
+      height: 8px;
+      overflow: hidden;
+      margin-top: 13px;
+      border-radius: 999px;
+      background: #edf0f2;
+    }
+
+    .detail-meter span {
+      display: block;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--detail-color, var(--accent));
+    }
+
+    .detail-meter span[data-active="true"] {
+      min-width: 5px;
+    }
+
+    .detail-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .detail-stat {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafbfc;
+    }
+
+    .detail-stat span {
+      display: block;
+      color: var(--muted-light);
+      font-size: 8px;
+    }
+
+    .detail-stat strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+
+    .detail-body {
+      padding: 15px;
+    }
+
+    .detail-note {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--detail-color, var(--accent));
+      border-radius: 0 8px 8px 0;
+      background: #f8fafb;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .child-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .child-card {
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      text-align: left;
+    }
+
+    .child-card:hover {
+      border-color: var(--border-strong);
+      background: #fbfcfd;
+    }
+
+    .child-card-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .child-card-title span:first-child {
+      min-width: 0;
+      line-height: 1.45;
+    }
+
+    .child-card-title span:last-child {
+      flex: 0 0 auto;
+      color: var(--muted-light);
+      font-size: 8px;
+      font-weight: 600;
+    }
+
+    .child-card-bar {
+      display: flex;
+      height: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #edf0f2;
+    }
+
+    .child-card-bar span {
+      display: block;
+      height: 100%;
+      flex: 0 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-list {
+      display: flex;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .filter-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #f1f3f5;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      background: #fff;
+    }
+
+    .filter-btn.active {
+      border-color: #b8cdf6;
+      background: var(--blue-soft);
+      color: #1d4ed8;
+    }
+
+    .filter-count {
+      margin-left: 4px;
+      color: inherit;
+      opacity: 0.7;
+    }
+
+    .result-count {
+      flex: 0 0 auto;
+      color: var(--muted-light);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .platform-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .platform {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 146px;
+    }
+
+    .platform-header {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 180px;
+      align-items: center;
+      gap: 18px;
+      padding: 17px 18px;
+      border: 0;
+      background: #fff;
+      text-align: left;
+      cursor: default;
+    }
+
+    .platform-title-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .platform-index {
+      width: 26px;
+      height: 26px;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      background: var(--platform-soft);
+      color: var(--platform-color);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .platform-title {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.015em;
+    }
+
+    .platform-required {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f2f4f7;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .platform-subtitle {
+      margin: 4px 0 0 35px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .platform-progress-copy {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .platform-progress-copy strong {
+      font-size: 12px;
+    }
+
+    .platform-progress-copy span {
+      color: var(--muted-light);
+      font-size: 9px;
+    }
+
+    .progress-track {
+      display: block;
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eceff2;
+    }
+
+    .progress-fill {
+      display: block;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--platform-color, var(--accent));
+    }
+
+    .progress-fill[data-active="true"] {
+      min-width: 5px;
+    }
+
+    .chevron {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--muted-light);
+      transition: transform 160ms ease;
+    }
+
+    .module.is-open .module-summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .platform-body {
+      display: block;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .module-list {
+      display: grid;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    .module {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .module-summary {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px 24px;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 13px;
+      border: 0;
+      background: #fcfcfd;
+      text-align: left;
+    }
+
+    .module.always-open > .module-summary {
+      grid-template-columns: minmax(0, 1fr) 150px;
+      padding: 15px 15px 13px;
+      background: #f7f9fa;
+      border-bottom: 1px solid var(--border);
+      border-left: 4px solid var(--platform-color);
+    }
+
+    .module.always-open > .module-summary:hover {
+      background: #f7f9fa;
+    }
+
+    .module.collapsible > .module-summary:hover {
+      background: #f8fafc;
+    }
+
+    .module.always-open > .module-body {
+      display: block;
+    }
+
+    .module-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .module-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #cbd2da;
+    }
+
+    .module-dot.partial {
+      background: var(--amber);
+    }
+
+    .module-dot.complete {
+      background: var(--green);
+    }
+
+    .module-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .module-rule {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f0f2f5;
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .module-meta {
+      margin-top: 3px;
+      color: var(--muted-light);
+      font-size: 9px;
+    }
+
+    .module-progress-copy {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .module-progress-copy strong {
+      font-size: 11px;
+    }
+
+    .module-progress-copy span {
+      color: var(--muted-light);
+      font-size: 8px;
+    }
+
+    .module-body {
+      display: none;
+      padding: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    .module.is-open > .module-body {
+      display: block;
+    }
+
+    .module-note {
+      margin: 0 0 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f7f9fb;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .module-warning {
+      margin: 0 0 9px;
+      padding: 8px 10px;
+      border: 1px solid #f1d7ad;
+      border-radius: 8px;
+      background: #fffaef;
+      color: #8a4b08;
+      font-size: 10px;
+    }
+
+    .course-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .course-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 70px 300px;
+      gap: 13px;
+      padding: 0 14px;
+      color: var(--muted-light);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: 0.05em;
+    }
+
+    .course-columns span:nth-child(2) {
+      text-align: center;
+    }
+
+    .course-columns span:last-child {
+      text-align: left;
+    }
+
+    .course {
+      --status-color: #c5ccd4;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 70px 300px;
+      align-items: stretch;
+      gap: 13px;
+      min-height: 78px;
+      padding: 13px 14px 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      transition:
+        border-color 140ms ease,
+        background 140ms ease;
+    }
+
+    .course[data-status="completed"] {
+      --status-color: var(--green);
+      border-color: #cfe8d8;
+      background: #fbfefc;
+    }
+
+    .course[data-status="selected"] {
+      --status-color: var(--blue);
+      border-color: #cad9ff;
+      background: #fbfdff;
+    }
+
+    .course[data-status="planned"] {
+      --status-color: var(--amber);
+      border-color: #f0ddc0;
+      background: #fffdf9;
+    }
+
+    .course::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 3px;
+      height: 32px;
+      border-radius: 0 999px 999px 0;
+      background: var(--status-color);
+      transform: translateY(-50%);
+    }
+
+    .course-info {
+      min-width: 0;
+      align-self: center;
+    }
+
+    .course-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .course-title > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .manual-tag {
+      flex: 0 0 auto;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 12px;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .course-code {
+      font-family: "Cascadia Mono", Consolas, monospace;
+      letter-spacing: 0.02em;
+    }
+
+    .course-credit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .course-credit strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    .course-credit span {
+      color: var(--muted-light);
+      font-size: 9px;
+    }
+
+    .course-status-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      padding-left: 13px;
+    }
+
+    .course-status-label {
+      color: var(--muted-light);
+      font-size: 9px;
+      font-weight: 750;
+    }
+
+    .course-status {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .course-status button {
+      min-width: 55px;
+      min-height: 42px;
+      padding: 5px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .course-status button:hover {
+      border-color: #aeb7c2;
+      background: #fbfcfd;
+    }
+
+    .course-status button.active[data-status="completed"] {
+      border-color: #b8dfc6;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .course-status button.active[data-status="selected"] {
+      border-color: #bfd0f7;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .course-status button.active[data-status="planned"] {
+      border-color: #efd4aa;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .course-status .clear {
+      min-width: 42px;
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted-light);
+      font-weight: 500;
+    }
+
+    .course-status .clear:hover {
+      border-color: var(--border);
+      background: #f7f8fa;
+      color: #475467;
+    }
+
+    .delete-course {
+      width: 30px;
+      height: 38px;
+      padding: 0;
+      border-color: transparent !important;
+      background: transparent !important;
+      color: var(--muted-light) !important;
+      font-size: 16px;
+    }
+
+    .delete-course:hover {
+      color: var(--red) !important;
+    }
+
+    .children {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      padding-left: 0;
+    }
+
+    .empty {
+      padding: 20px 15px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      background: #fafbfc;
+      color: var(--muted);
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .manual-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .text-button {
+      min-height: 36px;
+      padding: 5px 10px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .text-button:hover {
+      border-color: #aeb7c2;
+      background: #f9fafb;
+      color: #344054;
+    }
+
+    .manual-form {
+      display: grid;
+      grid-template-columns: minmax(160px, 1fr) 95px 110px auto;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #f9fafb;
+    }
+
+    .manual-form .field {
+      min-height: 38px;
+      font-size: 11px;
+    }
+
+    .manual-form .btn {
+      min-height: 38px;
+      font-size: 11px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 2px 0;
+      color: var(--muted-light);
+      font-size: 9px;
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      max-width: min(360px, calc(100vw - 40px));
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #1f2937;
+      color: #fff;
+      box-shadow: 0 12px 35px rgba(31, 41, 55, 0.24);
+      font-size: 11px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 160ms ease,
+        transform 160ms ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-results {
+      display: none;
+      margin-top: 14px;
+      padding: 45px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: #fff;
+      text-align: center;
+    }
+
+    body.filtering .no-results.show {
+      display: block;
+    }
+
+    .no-results strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .no-results span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    body.filtering .course.is-filtered-out {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-grid {
+        grid-template-columns: none;
+        grid-auto-columns: 175px;
+        grid-auto-flow: column;
+        overflow-x: auto;
+        padding-bottom: 3px;
+        scrollbar-width: thin;
+      }
+
+      .workspace {
+        display: block;
+      }
+
+      .map-toolbar-row {
+        grid-template-columns: minmax(0, 1fr) 130px;
+      }
+
+      .map-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+
+      .map-hint {
+        display: none;
+      }
+
+      .mindmap-viewport {
+        height: calc(100vh - 215px);
+        min-height: 520px;
+      }
+
+      .course-panel {
+        max-height: min(650px, calc(100vh - 175px));
+      }
+
+      .course-panel .course-columns {
+        display: none;
+      }
+
+      .course-panel .course {
+        grid-template-columns: minmax(0, 1fr) 52px;
+      }
+
+      .course-panel .course-status-wrap {
+        grid-column: 1 / -1;
+      }
+
+      .tree-panel {
+        position: static;
+        max-height: none;
+      }
+
+      .plan-tree {
+        max-height: 390px;
+      }
+
+      .detail-panel {
+        margin-top: 12px;
+      }
+
+      .toolbar-row {
+        grid-template-columns: minmax(0, 1fr) 130px;
+      }
+
+      .toolbar-buttons {
+        grid-column: 1 / -1;
+      }
+
+      .course {
+        grid-template-columns: minmax(0, 1fr) 64px;
+      }
+
+      .course-columns {
+        display: none;
+      }
+
+      .course-credit {
+        border-right: 0;
+      }
+
+      .course-status-wrap {
+        grid-column: 1 / -1;
+        padding-top: 10px;
+        padding-left: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .course-status button {
+        flex: 1;
+        min-height: 42px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --header-height: 58px;
+      }
+
+      .topbar-inner,
+      .page {
+        width: calc(100% - 20px);
+      }
+
+      .brand-copy span {
+        display: none;
+      }
+
+      .actions .action-label {
+        display: none;
+      }
+
+      .actions .btn {
+        width: 38px;
+        min-height: 38px;
+        padding: 0;
+      }
+
+      .page {
+        padding-top: 12px;
+      }
+
+      .overview {
+        padding: 17px;
+        border-radius: 14px;
+      }
+
+      .overview-head {
+        display: block;
+      }
+
+      .total {
+        margin-top: 14px;
+        text-align: left;
+      }
+
+      .total strong {
+        font-size: 28px;
+      }
+
+      .total span {
+        display: inline;
+        margin-left: 7px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat {
+        padding: 10px 11px;
+      }
+
+      .toolbar {
+        top: calc(var(--header-height) + 6px);
+        margin-left: -2px;
+        margin-right: -2px;
+      }
+
+      .toolbar-row {
+        grid-template-columns: 1fr;
+      }
+
+      .map-toolbar-row {
+        grid-template-columns: 1fr;
+      }
+
+      .map-actions {
+        grid-column: auto;
+        overflow-x: auto;
+      }
+
+      .mindmap-viewport {
+        height: calc(100dvh - 210px);
+        min-height: 500px;
+      }
+
+      .course-panel {
+        width: calc(100vw - 24px);
+        min-width: 360px;
+        max-height: calc(100dvh - 150px);
+      }
+
+      .mind-node-toggle {
+        width: 30px;
+        height: 30px;
+      }
+
+      .mind-node-select {
+        padding-right: 36px;
+      }
+
+      .toolbar-row > label:nth-child(2) {
+        display: block;
+      }
+
+      .toolbar-buttons {
+        grid-column: auto;
+        overflow-x: auto;
+      }
+
+      .filters {
+        display: block;
+      }
+
+      .filter-list {
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .result-count {
+        display: block;
+        margin-top: 6px;
+      }
+
+      .platform-header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .platform-progress {
+        grid-column: 1;
+      }
+
+      .platform-body {
+        padding: 0 9px 9px;
+      }
+
+      .module-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        padding: 11px;
+      }
+
+      .module.always-open > .module-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .module-progress {
+        grid-column: 1;
+      }
+
+      .module.collapsible > .module-summary {
+        grid-template-columns: minmax(0, 1fr) 22px;
+      }
+
+      .module.collapsible > .module-summary > .module-progress {
+        grid-column: 1 / -1;
+      }
+
+      .module.collapsible > .module-summary > .chevron {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .module-body {
+        padding: 9px;
+      }
+
+      .course {
+        grid-template-columns: minmax(0, 1fr) 48px;
+        gap: 9px;
+        padding: 12px 10px 12px 14px;
+      }
+
+      .course-status {
+        flex-wrap: wrap;
+        justify-content: stretch;
+      }
+
+      .course-status button {
+        min-width: calc(25% - 5px);
+        font-size: 10px;
+      }
+
+      .children {
+        padding-left: 6px;
+      }
+
+      .child-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-head {
+        padding: 14px;
+      }
+
+      .detail-title-line {
+        display: block;
+      }
+
+      .detail-progress-number {
+        margin-top: 9px;
+        text-align: left;
+      }
+
+      .detail-progress-number strong {
+        display: inline;
+        font-size: 20px;
+      }
+
+      .detail-progress-number span {
+        display: inline;
+        margin-left: 5px;
+      }
+
+      .detail-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-body {
+        padding: 10px;
+      }
+
+      .manual-form {
+        grid-template-columns: 1fr 95px;
+      }
+
+      .manual-form input[name="name"] {
+        grid-column: 1 / -1;
+      }
+
+      .footer {
+        display: block;
+      }
+
+      .footer a {
+        display: inline-block;
+        margin-top: 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">学</div>
+        <div class="brand-copy">
+          <strong>培养方案学分计算</strong>
+          <span>2025级 · 微电子科学与工程 · 主修</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="importButton" type="button" title="导入记录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 15V3m0 0 4 4m-4-4L8 7M5 15v5h14v-5"/>
+          </svg>
+          <span class="action-label">导入</span>
+        </button>
+        <button class="btn" id="exportButton" type="button" title="导出记录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/>
+          </svg>
+          <span class="action-label">导出</span>
+        </button>
+        <button class="btn danger" id="resetButton" type="button" title="重置全部状态">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13"/>
+          </svg>
+          <span class="action-label">重置</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="overview">
+      <div class="overview-head">
+        <div>
+          <p class="eyebrow">2025级 · 主修 · 毕业要求 165 学分</p>
+          <h1>微电子科学与工程</h1>
+          <p class="overview-subtitle">按培养方案板块实时计算，课程状态自动保存在本机</p>
+        </div>
+        <div class="total">
+          <strong id="totalForecast">0</strong>
+          <span>/ 165 学分预计完成</span>
+        </div>
+      </div>
+      <div class="main-progress" aria-label="总学分完成进度">
+        <div class="done" id="doneBar"></div>
+        <div class="selected" id="selectedBar"></div>
+        <div class="planned" id="plannedBar"></div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">已修</span>
+          <strong class="stat-value"><span id="completedValue">0</span> <small>学分</small></strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">已选</span>
+          <strong class="stat-value"><span id="selectedValue">0</span> <small>学分</small></strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">计划</span>
+          <strong class="stat-value"><span id="plannedValue">0</span> <small>学分</small></strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">尚缺</span>
+          <strong class="stat-value"><span id="remainingValue">165</span> <small>学分</small></strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-shell" aria-label="横向培养方案树">
+      <div class="toolbar map-toolbar" aria-label="课程筛选">
+        <div class="toolbar-row map-toolbar-row">
+          <label class="search">
+            <span class="sr-only">搜索课程</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+            <input class="field" id="searchInput" type="search" placeholder="只搜索最右侧当前课程">
+          </label>
+          <label>
+            <span class="sr-only">筛选学期</span>
+            <select class="field" id="semesterFilter">
+              <option value="all">全部学期</option>
+            </select>
+          </label>
+          <div class="map-actions">
+            <button class="btn" id="backToTreeButton" type="button">回到起点</button>
+            <button class="btn primary" id="viewCoursesButton" type="button">查看课程 →</button>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="filter-list" id="statusFilters" role="group" aria-label="按课程状态筛选">
+            <button class="filter-btn active" type="button" data-filter="all">全部<span class="filter-count" data-count="all">0</span></button>
+            <button class="filter-btn" type="button" data-filter="none">未处理<span class="filter-count" data-count="none">0</span></button>
+            <button class="filter-btn" type="button" data-filter="completed">已修<span class="filter-count" data-count="completed">0</span></button>
+            <button class="filter-btn" type="button" data-filter="selected">已选<span class="filter-count" data-count="selected">0</span></button>
+            <button class="filter-btn" type="button" data-filter="planned">计划<span class="filter-count" data-count="planned">0</span></button>
+          </div>
+          <span class="map-hint">
+            <span>点击节点查看课程；按住空白处拖动可移动画布</span>
+            <span class="bar-legend"><i class="completed"></i>已修 <i class="selected"></i>已选 <i class="planned"></i>计划</span>
+          </span>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+      </div>
+
+      <div class="mindmap-viewport" id="mindmapViewport">
+        <div class="mindmap-canvas" id="mindmapCanvas">
+          <svg class="mindmap-links" id="mindmapLinks" aria-hidden="true"></svg>
+          <div id="mindmapNodes"></div>
+          <section class="course-panel" id="coursePanel" aria-label="当前板块课程"></section>
+        </div>
+      </div>
+
+      <div class="no-results" id="noResults">
+        <strong>没有匹配的课程</strong>
+        <span>请更换关键词、状态或学期条件。</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>培养方案进度仅供参考，以毕业审查结果为准。本页不会向学校系统回写状态。</span>
+      <a id="sourceLink" href="#" target="_blank" rel="noreferrer">打开原培养方案</a>
+    </footer>
+  </main>
+
+  <input id="importFile" type="file" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PLAN = {
+  "meta": {
+    "title": "2025级微电子科学与工程专业培养方案与教学计划",
+    "major": "微电子科学与工程",
+    "grade": "2025级",
+    "role": "主修",
+    "requiredCredits": 165,
+    "sourceUrl": "https://ehall.nbu.edu.cn/jwapp/sys/xsfacx/*default/index.do",
+    "sourceNote": "培养方案进度仅供参考，以毕业审查结果为准。",
+    "extractedAt": "2026-12-10",
+    "officialProgress": 0
+  },
+  "platforms": [
+    {
+      "id": "general",
+      "title": "通识教育课程平台",
+      "shortTitle": "通识",
+      "subtitle": "公共基础、人文素养与跨领域能力",
+      "required": 47,
+      "min": 47,
+      "max": 47,
+      "accent": "#0f766e",
+      "modules": [
+        {
+          "id": "general-required",
+          "title": "通识课程平台必修",
+          "required": 38.0,
+          "min": 38.0,
+          "max": 38.0,
+          "mode": "sum",
+          "rule": "必修 38 学分",
+          "note": "",
+          "manual": false,
+          "courses": [],
+          "children": [
+            {
+              "id": "ideological",
+              "title": "2023版思想政治理论课程",
+              "required": 18.0,
+              "min": 18.0,
+              "max": 18.0,
+              "mode": "sum",
+              "rule": "",
+              "note": "",
+              "manual": false,
+              "courses": [
+                {
+                  "code": "270L13B",
+                  "name": "思想道德与法治",
+                  "credits": 3.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-2",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                },
+                {
+                  "code": "270L14B",
+                  "name": "毛泽东思想和中国特色社会主义理论体系概论",
+                  "credits": 2.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "2-1",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                },
+                {
+                  "code": "270L15A",
+                  "name": "中国近现代史纲要",
+                  "credits": 2.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-1",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                },
+                {
+                  "code": "270L16A",
+                  "name": "马克思主义基本原理",
+                  "credits": 3.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "2-2",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                },
+                {
+                  "code": "270L17B",
+                  "name": "形势与政策",
+                  "credits": 2.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-2",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                },
+                {
+                  "code": "270L18B",
+                  "name": "思想政治理论课实践教学",
+                  "credits": 2.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "2-3",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                },
+                {
+                  "code": "270L20X",
+                  "name": "习近平新时代中国特色社会主义思想概论",
+                  "credits": 3.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "2-2",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                },
+                {
+                  "code": "27LD01A",
+                  "name": "劳动教育理论",
+                  "credits": 1.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-1",
+                  "nature": "必修",
+                  "group": "2023版思想政治..."
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "military",
+              "title": "2023版军事课程",
+              "required": 6.0,
+              "min": 6.0,
+              "max": 6.0,
+              "mode": "sum",
+              "rule": "",
+              "note": "原页面节点名称被截断；课程清单按页面读取。",
+              "manual": false,
+              "courses": [
+                {
+                  "code": "030J01B",
+                  "name": "大学生心理健康教育",
+                  "credits": 2.0,
+                  "college": "教师教育学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-1",
+                  "nature": "必修",
+                  "group": "2023版军事课程..."
+                },
+                {
+                  "code": "044C03A",
+                  "name": "军事理论",
+                  "credits": 2.0,
+                  "college": "体育学院（宁波足球学院）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-2",
+                  "nature": "必修",
+                  "group": "2023版军事课程..."
+                },
+                {
+                  "code": "434C01A",
+                  "name": "军事技能",
+                  "credits": 2.0,
+                  "college": "学生工作部（学生处、人武部）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-1",
+                  "nature": "必修",
+                  "group": "2023版军事课程..."
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "pe",
+              "title": "2023版大学体育",
+              "required": 5.0,
+              "min": 5.0,
+              "max": 5.0,
+              "mode": "sum",
+              "rule": "",
+              "note": "",
+              "manual": false,
+              "courses": [
+                {
+                  "code": "040TT1A",
+                  "name": "大学体育（一）",
+                  "credits": 1.0,
+                  "college": "体育学院（宁波足球学院）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-1",
+                  "nature": "必修",
+                  "group": "2023版大学体育"
+                },
+                {
+                  "code": "040TT2A",
+                  "name": "大学体育（二）",
+                  "credits": 1.0,
+                  "college": "体育学院（宁波足球学院）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-2",
+                  "nature": "必修",
+                  "group": "2023版大学体育"
+                },
+                {
+                  "code": "040TT3A",
+                  "name": "大学体育（三）",
+                  "credits": 1.0,
+                  "college": "体育学院（宁波足球学院）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "2-1",
+                  "nature": "必修",
+                  "group": "2023版大学体育"
+                },
+                {
+                  "code": "040TT4A",
+                  "name": "大学体育（四）",
+                  "credits": 1.0,
+                  "college": "体育学院（宁波足球学院）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "2-2",
+                  "nature": "必修",
+                  "group": "2023版大学体育"
+                },
+                {
+                  "code": "040TT5A",
+                  "name": "健康体适能（一）",
+                  "credits": 0.5,
+                  "college": "体育学院（宁波足球学院）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-1",
+                  "nature": "必修",
+                  "group": "2023版大学体育"
+                },
+                {
+                  "code": "040TT6A",
+                  "name": "健康体适能（二）",
+                  "credits": 0.5,
+                  "college": "体育学院（宁波足球学院）",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-2",
+                  "nature": "必修",
+                  "group": "2023版大学体育"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "english-choice",
+              "title": "2023版大学英语",
+              "required": 6.0,
+              "min": 6.0,
+              "max": 6.0,
+              "mode": "choice",
+              "rule": "2 组选 1 组",
+              "note": "原页面两组的显示名称均被截断，这里按课程内容分别标为基础组和提高组；两组学分要求均为 6。",
+              "manual": false,
+              "courses": [],
+              "children": [
+                {
+                  "id": "english-foundation",
+                  "title": "基础英语组",
+                  "required": 6.0,
+                  "min": 6.0,
+                  "max": 6.0,
+                  "mode": "sum",
+                  "rule": "组内 4 门",
+                  "note": "大学基础英语一/二、基础英语口语一/二。",
+                  "manual": false,
+                  "courses": [
+                    {
+                      "code": "060Y37A",
+                      "name": "大学基础英语一",
+                      "credits": 2.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-1",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    },
+                    {
+                      "code": "060Y38A",
+                      "name": "大学基础英语二",
+                      "credits": 2.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-2",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    },
+                    {
+                      "code": "060Y41A",
+                      "name": "大学基础英语口语一",
+                      "credits": 1.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-1",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    },
+                    {
+                      "code": "060Y42A",
+                      "name": "大学基础英语口语二",
+                      "credits": 1.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-2",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "english-advanced",
+                  "title": "中高级英语组",
+                  "required": 6.0,
+                  "min": 6.0,
+                  "max": 6.0,
+                  "mode": "sum",
+                  "rule": "组内 4 门",
+                  "note": "大学中级/高级英语、中高级英语口语。",
+                  "manual": false,
+                  "courses": [
+                    {
+                      "code": "060Y39A",
+                      "name": "大学中级英语",
+                      "credits": 2.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-1",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    },
+                    {
+                      "code": "060Y40A",
+                      "name": "大学高级英语",
+                      "credits": 2.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-2",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    },
+                    {
+                      "code": "060Y43A",
+                      "name": "大学中级英语口语",
+                      "credits": 1.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-1",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    },
+                    {
+                      "code": "060Y44A",
+                      "name": "大学高级英语口语",
+                      "credits": 1.0,
+                      "college": "外国语学院",
+                      "assessment": "考试",
+                      "core": "非核心课程",
+                      "semester": "1-2",
+                      "nature": "必修",
+                      "group": "2023版大学英语..."
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ai-basics",
+              "title": "人工智能基础与应用A",
+              "required": 2.0,
+              "min": 2.0,
+              "max": 2.0,
+              "mode": "sum",
+              "rule": "",
+              "note": "",
+              "manual": false,
+              "courses": [
+                {
+                  "code": "100J29A",
+                  "name": "人工智能基础与应用A",
+                  "credits": 2.0,
+                  "college": "人工智能学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-2",
+                  "nature": "必修",
+                  "group": "人工智能基础与应用A"
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "national-security",
+              "title": "2024版国家安全教育",
+              "required": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "mode": "sum",
+              "rule": "",
+              "note": "",
+              "manual": false,
+              "courses": [
+                {
+                  "code": "270G01A",
+                  "name": "国家安全教育",
+                  "credits": 1.0,
+                  "college": "马克思主义学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "1-1",
+                  "nature": "必修",
+                  "group": "2024版国家安全..."
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "four-histories",
+          "title": "四史课程平台",
+          "required": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "mode": "sum",
+          "rule": "4 门选 1 门",
+          "note": "党史、新中国史、改革开放史、社会主义发展史任选 1 门。",
+          "manual": false,
+          "courses": [
+            {
+              "code": "050G36A",
+              "name": "党史",
+              "credits": 1.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版四史课程"
+            },
+            {
+              "code": "050G37A",
+              "name": "新中国史",
+              "credits": 1.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版四史课程"
+            },
+            {
+              "code": "050G38A",
+              "name": "改革开放史",
+              "credits": 1.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版四史课程"
+            },
+            {
+              "code": "050G39A",
+              "name": "社会主义发展史",
+              "credits": 1.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版四史课程"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "core-elective",
+          "title": "通识核心选修课程平台",
+          "required": 8.0,
+          "min": 8.0,
+          "max": 8.0,
+          "mode": "sum",
+          "rule": "总计 8 学分，各子类按上下限计入",
+          "note": "原页面这些子类别的节点名称有截断，且没有课程清单；名称按页面含义补全，学分上下限按页面读取。可在对应板块手动添加课程并记录状态。",
+          "manual": false,
+          "courses": [],
+          "children": [
+            {
+              "id": "civilization",
+              "title": "中华文明与文化传承",
+              "required": 2.0,
+              "min": 2.0,
+              "max": 2.0,
+              "mode": "sum",
+              "rule": "0-2 学分",
+              "note": "",
+              "manual": true,
+              "courses": [],
+              "children": []
+            },
+            {
+              "id": "art",
+              "title": "艺术体验与审美鉴赏",
+              "required": 2.0,
+              "min": 2.0,
+              "max": 2.0,
+              "mode": "sum",
+              "rule": "必修 2 学分",
+              "note": "",
+              "manual": true,
+              "courses": [],
+              "children": []
+            },
+            {
+              "id": "life-health",
+              "title": "生命健康与体育运动",
+              "required": 2.0,
+              "min": 2.0,
+              "max": 2.0,
+              "mode": "sum",
+              "rule": "0-2 学分",
+              "note": "",
+              "manual": true,
+              "courses": [],
+              "children": []
+            },
+            {
+              "id": "innovation",
+              "title": "创新能力与创业素养",
+              "required": 2.0,
+              "min": 2.0,
+              "max": 2.0,
+              "mode": "sum",
+              "rule": "必修 2 学分",
+              "note": "",
+              "manual": true,
+              "courses": [],
+              "children": []
+            },
+            {
+              "id": "social-science",
+              "title": "社会科学与责任担当",
+              "required": 2.0,
+              "min": 2.0,
+              "max": 2.0,
+              "mode": "sum",
+              "rule": "0-2 学分",
+              "note": "",
+              "manual": true,
+              "courses": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "title": "学科基础课程平台",
+      "shortTitle": "学科",
+      "subtitle": "数学、物理与专业基础能力",
+      "required": 34.5,
+      "min": 34.5,
+      "max": 34.5,
+      "accent": "#1d4ed8",
+      "modules": [
+        {
+          "id": "subject-required",
+          "title": "学科基础必修课程",
+          "required": 27.5,
+          "min": 27.5,
+          "max": 27.5,
+          "mode": "sum",
+          "rule": "",
+          "note": "",
+          "manual": false,
+          "courses": [
+            {
+              "code": "401A01A",
+              "name": "高等数学A1",
+              "credits": 6.0,
+              "college": "数学与统计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-1",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            },
+            {
+              "code": "401A02A",
+              "name": "高等数学A2",
+              "credits": 4.0,
+              "college": "数学与统计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            },
+            {
+              "code": "411W26L",
+              "name": "大学物理A1",
+              "credits": 4.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-1",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            },
+            {
+              "code": "411W27L",
+              "name": "大学物理A2",
+              "credits": 4.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            },
+            {
+              "code": "411W33A",
+              "name": "大学物理实验A",
+              "credits": 1.5,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            },
+            {
+              "code": "082C34S",
+              "name": "固体物理基础",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-1",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            },
+            {
+              "code": "100J23A",
+              "name": "计算思维与程序设计C",
+              "credits": 3.0,
+              "college": "人工智能学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            },
+            {
+              "code": "401F01A",
+              "name": "线性代数A",
+              "credits": 3.0,
+              "college": "数学与统计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "必修",
+              "group": "学科基础必修课程"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "subject-elective",
+          "title": "学科基础选修课程",
+          "required": 5.0,
+          "min": 5.0,
+          "max": 5.0,
+          "mode": "sum",
+          "rule": "从课程池选满 5 学分",
+          "note": "",
+          "manual": false,
+          "courses": [
+            {
+              "code": "411D01Z",
+              "name": "微电子在现代科技中的应用",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "选修",
+              "group": "学科基础选修课程"
+            },
+            {
+              "code": "411W09L",
+              "name": "电路基础",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "选修",
+              "group": "学科基础选修课程"
+            },
+            {
+              "code": "411D45Z",
+              "name": "微电子竞赛实训",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "",
+              "semester": "2-2",
+              "nature": "选修",
+              "group": "学科基础选修课程"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "cross-disciplinary",
+          "title": "2023版跨学科基础课程",
+          "required": 2.0,
+          "min": 2.0,
+          "max": 2.0,
+          "mode": "sum",
+          "rule": "从全校课程池选择 2 学分",
+          "note": "该模块在培养方案树中显示在学科基础选修旁，按独立 2 学分要求计入学科基础平台。",
+          "manual": false,
+          "courses": [
+            {
+              "code": "011R01D",
+              "name": "政治经济学",
+              "credits": 2.0,
+              "college": "商学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "011R02C",
+              "name": "微观经济学",
+              "credits": 3.0,
+              "college": "商学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "011R08D",
+              "name": "管理学原理",
+              "credits": 3.0,
+              "college": "商学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "011R11D",
+              "name": "会计学原理",
+              "credits": 3.0,
+              "college": "商学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "013F28K",
+              "name": "投资心理学",
+              "credits": 2.0,
+              "college": "商学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "013J33C",
+              "name": "应用计量经济学",
+              "credits": 2.0,
+              "college": "商学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "013M54K",
+              "name": "乡村产业开发与运营",
+              "credits": 2.0,
+              "college": "商学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021005B",
+              "name": "社会学概论",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021022B",
+              "name": "社会研究方法",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021K01A",
+              "name": "法律传播学",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021K02A",
+              "name": "自然资源管理与GIS",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021K03A",
+              "name": "数字治理",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021K04A",
+              "name": "国家安全、反恐与反间谍",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021K05A",
+              "name": "乡村建设与治理",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "021K06A",
+              "name": "AI法政",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "022F19G",
+              "name": "法理学",
+              "credits": 3.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "027X21B",
+              "name": "社会正义导论",
+              "credits": 2.0,
+              "college": "法学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "031Q09D",
+              "name": "教育学原理",
+              "credits": 2.0,
+              "college": "教师教育学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "032B12C",
+              "name": "普通心理学",
+              "credits": 2.0,
+              "college": "教师教育学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "033A41B",
+              "name": "学习的科学",
+              "credits": 2.0,
+              "college": "教师教育学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "033X05B",
+              "name": "现代汉语基础",
+              "credits": 2.0,
+              "college": "教师教育学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "034E06B",
+              "name": "教育统计学",
+              "credits": 2.0,
+              "college": "教师教育学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "034GB9B",
+              "name": "海洋教育概论",
+              "credits": 2.0,
+              "college": "教师教育学院",
+              "assessment": "",
+              "core": "",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "034GB9C",
+              "name": "海洋教育探秘",
+              "credits": 2.0,
+              "college": "教师教育学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "041T09B",
+              "name": "健康教育学",
+              "credits": 2.0,
+              "college": "体育学院（宁波足球学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "041T26A",
+              "name": "基础肌动学",
+              "credits": 2.0,
+              "college": "体育学院（宁波足球学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "041T47K",
+              "name": "运动营养学",
+              "credits": 2.0,
+              "college": "体育学院（宁波足球学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "051N42A",
+              "name": "基础写作",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "051R03A",
+              "name": "中国传统文化现代传媒表达",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "051X31H",
+              "name": "乡村文化策划与推广",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "057M05A",
+              "name": "美学",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K202A",
+              "name": "世界文明简史",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K203B",
+              "name": "中华文明简史",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K204A",
+              "name": "传播学通论",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K206A",
+              "name": "中国近代经济史",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K206F",
+              "name": "中国近代社会生活史",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K208L",
+              "name": "丝绸之路史",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K209G",
+              "name": "国学基础",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K210X",
+              "name": "中国传统文化概论",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K211N",
+              "name": "数字媒体概论",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "05K212M",
+              "name": "人文科学导论",
+              "credits": 2.0,
+              "college": "人文与传媒学院（新闻传播学院）",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "061W03B",
+              "name": "西方文明史",
+              "credits": 2.0,
+              "college": "外国语学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "061W04B",
+              "name": "跨文化交际",
+              "credits": 2.0,
+              "college": "外国语学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "061W07B",
+              "name": "文学经典的跨媒介传播",
+              "credits": 2.0,
+              "college": "外国语学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "061W09A",
+              "name": "海洋的故事：文学、历史与生态之旅",
+              "credits": 2.0,
+              "college": "外国语学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "061W10A",
+              "name": "中西文明比较与互鉴",
+              "credits": 2.0,
+              "college": "外国语学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "091K01A",
+              "name": "身边的力学知识",
+              "credits": 2.0,
+              "college": "力学与工程科学学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "091K02A",
+              "name": "汽车工程概论",
+              "credits": 2.0,
+              "college": "力学与工程科学学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "091K03A",
+              "name": "画法几何与工程图学",
+              "credits": 2.0,
+              "college": "机械工程与智能制造学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "091K04A",
+              "name": "工程经济与项目管理",
+              "credits": 2.0,
+              "college": "机械工程与智能制造学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "097X01A",
+              "name": "Python科学计算",
+              "credits": 2.0,
+              "college": "力学与工程科学学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "097X02A",
+              "name": "运筹学与最优化方法",
+              "credits": 2.0,
+              "college": "机械工程与智能制造学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "100J27A",
+              "name": "多媒体技术与虚拟现实",
+              "credits": 3.0,
+              "college": "人工智能学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "100J28A",
+              "name": "思维与人工智能",
+              "credits": 2.0,
+              "college": "人工智能学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "10KX01A",
+              "name": "传感器与检测技术概论",
+              "credits": 2.0,
+              "college": "集成电路学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "10KX02A",
+              "name": "机器人技术概论",
+              "credits": 2.0,
+              "college": "集成电路学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "10KX03A",
+              "name": "工业互联网概论",
+              "credits": 2.0,
+              "college": "人工智能学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111G16A",
+              "name": "海岸带资源开发与评价",
+              "credits": 2.0,
+              "college": "地理科学与遥感技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K01A",
+              "name": "工程建设概论",
+              "credits": 2.0,
+              "college": "土木工程与未来城市学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K02A",
+              "name": "环境与可持续发展",
+              "credits": 2.0,
+              "college": "土木工程与未来城市学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K03A",
+              "name": "环境科学与工程概论",
+              "credits": 2.0,
+              "college": "土木工程与未来城市学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K04A",
+              "name": "地理学与生活",
+              "credits": 2.0,
+              "college": "地理科学与遥感技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K05A",
+              "name": "人文地理学",
+              "credits": 3.0,
+              "college": "地理科学与遥感技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K06A",
+              "name": "灾害地理",
+              "credits": 2.0,
+              "college": "地理科学与遥感技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K07A",
+              "name": "城市与区域交通地理",
+              "credits": 2.0,
+              "college": "地理科学与遥感技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K08A",
+              "name": "生成式人工智能素养",
+              "credits": 2.0,
+              "college": "土木工程与未来城市学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K09A",
+              "name": "地理学与社会发展",
+              "credits": 2.0,
+              "college": "地理科学与遥感技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "111K10A",
+              "name": "同一健康与生态环境",
+              "credits": 2.0,
+              "college": "土木工程与未来城市学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "112D01A",
+              "name": "国土空间规划原理与GIS技术",
+              "credits": 2.0,
+              "college": "地理科学与遥感技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "117T51C",
+              "name": "高性能及特种混凝土配制技术",
+              "credits": 2.0,
+              "college": "土木工程与未来城市学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K01A",
+              "name": "供应链管理导论",
+              "credits": 2.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K02A",
+              "name": "经济学原理",
+              "credits": 3.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K03A",
+              "name": "管理学原理",
+              "credits": 3.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K04A",
+              "name": "市场营销学",
+              "credits": 2.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K05A",
+              "name": "海洋工程基础",
+              "credits": 2.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K06A",
+              "name": "有限元基本原理",
+              "credits": 2.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K07A",
+              "name": "海洋工程结构概论",
+              "credits": 2.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121K08A",
+              "name": "新能源技术及海陆空应用",
+              "credits": 2.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "121X20A",
+              "name": "智能船舶概论",
+              "credits": 2.0,
+              "college": "海运学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "131X01A",
+              "name": "水生生物声学与生物保护",
+              "credits": 2.0,
+              "college": "海洋学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "132R02H",
+              "name": "海洋科学导论",
+              "credits": 2.0,
+              "college": "海洋学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "147L41K",
+              "name": "医学人文学导论",
+              "credits": 2.0,
+              "college": "医学部",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "266K13C",
+              "name": "生物传感器与应用概论",
+              "credits": 2.0,
+              "college": "材料科学与化学工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "266K14B",
+              "name": "专利基础知识",
+              "credits": 2.0,
+              "college": "材料科学与化学工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "266K16B",
+              "name": "纳米医用材料",
+              "credits": 2.0,
+              "college": "材料科学与化学工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "266K17B",
+              "name": "智能化学分析",
+              "credits": 2.0,
+              "college": "材料科学与化学工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "273J15C",
+              "name": "逻辑学",
+              "credits": 2.0,
+              "college": "马克思主义学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "273K02A",
+              "name": "马克思主义大众化传播学",
+              "credits": 2.0,
+              "college": "马克思主义学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "371A13C",
+              "name": "影像基础",
+              "credits": 2.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "371A14B",
+              "name": "书法基础",
+              "credits": 2.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "371A23K",
+              "name": "风景写生",
+              "credits": 2.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "371K01A",
+              "name": "智能时代的智慧人文",
+              "credits": 2.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "371K02A",
+              "name": "产品整合创新设计",
+              "credits": 2.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "371K03A",
+              "name": "文化构成与创新设计",
+              "credits": 3.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "371K04A",
+              "name": "乡村规划与设计",
+              "credits": 2.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "372K01A",
+              "name": "产品开发与商业模式创新",
+              "credits": 2.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "372K02A",
+              "name": "智能产品设计与开发",
+              "credits": 3.0,
+              "college": "潘天寿建筑与艺术设计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "382T01A",
+              "name": "时尚节事策划与管理",
+              "credits": 2.0,
+              "college": "宁波大学昂热大学联合学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "382T02A",
+              "name": "时尚地理概论",
+              "credits": 2.0,
+              "college": "宁波大学昂热大学联合学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "382T03A",
+              "name": "国际时尚传播",
+              "credits": 2.0,
+              "college": "宁波大学昂热大学联合学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "392H29B",
+              "name": "食品营养学基础",
+              "credits": 2.0,
+              "college": "食品科学与工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "392H43C",
+              "name": "食品安全学概论",
+              "credits": 2.0,
+              "college": "食品科学与工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "392K01A",
+              "name": "畜产食品营养工程",
+              "credits": 2.0,
+              "college": "食品科学与工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "392K02A",
+              "name": "全生命周期营养学",
+              "credits": 2.0,
+              "college": "食品科学与工程学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "401K01A",
+              "name": "医学光声成像的数学艺术",
+              "credits": 3.0,
+              "college": "数学与统计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "411D01Z",
+              "name": "微电子在现代科技中的应用",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "411D37Z",
+              "name": "集成电路中的数学物理建模",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "411W40K",
+              "name": "电路基础",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "411W59L",
+              "name": "深度学习与科学计算",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            },
+            {
+              "code": "411W70K",
+              "name": "物理与现代科技",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "",
+              "nature": "选修",
+              "group": "2023版跨学科基..."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "title": "专业教育课程平台",
+      "shortTitle": "专业",
+      "subtitle": "微电子核心课程、方向模块与专业选修",
+      "required": 77.5,
+      "min": 77.5,
+      "max": 77.5,
+      "accent": "#7c3aed",
+      "modules": [
+        {
+          "id": "major-required",
+          "title": "微电子专业必修课程",
+          "required": 52.5,
+          "min": 52.5,
+          "max": 52.5,
+          "mode": "sum",
+          "rule": "",
+          "note": "",
+          "manual": false,
+          "courses": [
+            {
+              "code": "411D42Z",
+              "name": "半导体物理",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "2-1",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D43Z",
+              "name": "半导体器件物理",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "2-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D20Z",
+              "name": "数字电路",
+              "credits": 4.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "2-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D27Z",
+              "name": "数字电路实验",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "2-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D21Z",
+              "name": "模拟电路",
+              "credits": 4.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "2-1",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D28Z",
+              "name": "模拟电路实验",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "2-1",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D10Z",
+              "name": "信号与系统",
+              "credits": 4.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-1",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "082M15A",
+              "name": "模拟CMOS集成电路设计",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "3-1",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D29Z",
+              "name": "半导体实验",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "3-1",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "083F35A",
+              "name": "半导体封装技术",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "083P42A",
+              "name": "集成电路工艺原理",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-1",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "083S22A",
+              "name": "CMOS数字集成电路",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "核心课程",
+              "semester": "3-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411D30Z",
+              "name": "集成电路工艺虚拟仿真",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "411S01J",
+              "name": "劳动实践",
+              "credits": 0.5,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "089W01A",
+              "name": "毕业论文",
+              "credits": 8.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            },
+            {
+              "code": "088W01A",
+              "name": "毕业实习",
+              "credits": 4.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-2",
+              "nature": "必修",
+              "group": "微电子专业必修课程"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "direction-choice",
+          "title": "专业方向模块",
+          "required": 5.0,
+          "min": 5.0,
+          "max": 5.0,
+          "mode": "choice",
+          "rule": "2 个方向选 1 个",
+          "note": "每个方向列出 12 学分课程，计入培养方案时最多按方向要求的 5 学分计算。",
+          "manual": false,
+          "courses": [],
+          "children": [
+            {
+              "id": "direction-vlsi",
+              "title": "微电子超大规模集成电路设计",
+              "required": 5.0,
+              "min": 5.0,
+              "max": 5.0,
+              "mode": "sum",
+              "rule": "方向内选满 5 学分",
+              "note": "",
+              "manual": false,
+              "courses": [
+                {
+                  "code": "083P48A",
+                  "name": "数字信号处理基础",
+                  "credits": 3.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-1",
+                  "nature": "选修",
+                  "group": "微电子超大规模集成..."
+                },
+                {
+                  "code": "411D25Z",
+                  "name": "SoC设计基础",
+                  "credits": 2.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-2",
+                  "nature": "选修",
+                  "group": "微电子超大规模集成..."
+                },
+                {
+                  "code": "411D40Z",
+                  "name": "射频集成电路原理",
+                  "credits": 2.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-1",
+                  "nature": "选修",
+                  "group": "微电子超大规模集成..."
+                },
+                {
+                  "code": "083P59A",
+                  "name": "集成电路仿真",
+                  "credits": 3.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-2",
+                  "nature": "选修",
+                  "group": "微电子超大规模集成..."
+                },
+                {
+                  "code": "412W10A",
+                  "name": "FPGA系统原理与设计",
+                  "credits": 2.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "4-1",
+                  "nature": "选修",
+                  "group": "微电子超大规模集成..."
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "direction-fabrication",
+              "title": "微电子制备工程与技术",
+              "required": 5.0,
+              "min": 5.0,
+              "max": 5.0,
+              "mode": "sum",
+              "rule": "方向内选满 5 学分",
+              "note": "",
+              "manual": false,
+              "courses": [
+                {
+                  "code": "411D41Z",
+                  "name": "微电子制造概论",
+                  "credits": 3.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-1",
+                  "nature": "选修",
+                  "group": "微电子制备工程与技..."
+                },
+                {
+                  "code": "411D23Z",
+                  "name": "半导体平面工艺实验",
+                  "credits": 2.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-1",
+                  "nature": "选修",
+                  "group": "微电子制备工程与技..."
+                },
+                {
+                  "code": "083T59A",
+                  "name": "特种半导体材料与器件",
+                  "credits": 2.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "3-2",
+                  "nature": "选修",
+                  "group": "微电子制备工程与技..."
+                },
+                {
+                  "code": "083P05B",
+                  "name": "光电子器件制备技术",
+                  "credits": 3.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "4-1",
+                  "nature": "选修",
+                  "group": "微电子制备工程与技..."
+                },
+                {
+                  "code": "411D24Z",
+                  "name": "MEMS技术基础",
+                  "credits": 2.0,
+                  "college": "物理科学与技术学院",
+                  "assessment": "考试",
+                  "core": "非核心课程",
+                  "semester": "4-1",
+                  "nature": "选修",
+                  "group": "微电子制备工程与技..."
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "major-elective",
+          "title": "微电子专业选修课程",
+          "required": 16.0,
+          "min": 16.0,
+          "max": 16.0,
+          "mode": "sum",
+          "rule": "从课程池选满 16 学分",
+          "note": "",
+          "manual": false,
+          "courses": [
+            {
+              "code": "083W41B",
+              "name": "专业英语",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-1",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D38Z",
+              "name": "科研训练与写作",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-1",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D31Z",
+              "name": "电子电路设计性实验",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D32Z",
+              "name": "材料科学实验",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D16Z",
+              "name": "薄膜材料制备技术实验",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-1",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "083G34A",
+              "name": "工程有限元法",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-1",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D39Z",
+              "name": "光电子技术",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D26Z",
+              "name": "单片机技术与实验",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-1",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "414K03A",
+              "name": "集成电路版图设计",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D33Z",
+              "name": "微加工工艺实验",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D34Z",
+              "name": "Verilog HDL数字系统设计",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-1",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D35Z",
+              "name": "集成电路封装测试",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "3-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411D36Z",
+              "name": "传感器原理与综合实验",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "411Z02N",
+              "name": "AI与电路设计",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "",
+              "semester": "3-2",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            },
+            {
+              "code": "412W08A",
+              "name": "微流控芯片技术",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-1",
+              "nature": "选修",
+              "group": "微电子专业选修课程"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "cross-major",
+          "title": "跨专业选修课程",
+          "required": 4.0,
+          "min": 4.0,
+          "max": 4.0,
+          "mode": "sum",
+          "rule": "从课程池选满 4 学分",
+          "note": "",
+          "manual": false,
+          "courses": [
+            {
+              "code": "081W06D",
+              "name": "光学",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "1-2",
+              "nature": "选修",
+              "group": "跨专业选修课程"
+            },
+            {
+              "code": "082W18E",
+              "name": "量子力学基础",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-1",
+              "nature": "选修",
+              "group": "跨专业选修课程"
+            },
+            {
+              "code": "401G01B",
+              "name": "概率统计B",
+              "credits": 2.0,
+              "college": "数学与统计学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "2-1",
+              "nature": "选修",
+              "group": "跨专业选修课程"
+            },
+            {
+              "code": "083N06A",
+              "name": "材料物理",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-1",
+              "nature": "选修",
+              "group": "跨专业选修课程"
+            },
+            {
+              "code": "411D01K",
+              "name": "集成电路工艺仿真和测试",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "",
+              "semester": "3-2",
+              "nature": "选修",
+              "group": "跨专业选修课程"
+            },
+            {
+              "code": "411D44Z",
+              "name": "智能传感原理及实验",
+              "credits": 2.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "",
+              "semester": "3-1",
+              "nature": "选修",
+              "group": "跨专业选修课程"
+            },
+            {
+              "code": "413P03A",
+              "name": "激光技术与应用",
+              "credits": 3.0,
+              "college": "物理科学与技术学院",
+              "assessment": "考试",
+              "core": "非核心课程",
+              "semester": "4-1",
+              "nature": "选修",
+              "group": "跨专业选修课程"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "任意选修课程平台",
+      "shortTitle": "任选",
+      "subtitle": "按培养方案要求修满 2 学分",
+      "required": 2,
+      "min": 2,
+      "max": 2,
+      "accent": "#c2410c",
+      "modules": [
+        {
+          "id": "free-elective",
+          "title": "任意选修课程",
+          "required": 2.0,
+          "min": 2.0,
+          "max": 2.0,
+          "mode": "sum",
+          "rule": "任意课程 2 学分",
+          "note": "原页面未提供课程清单，可手动添加实际课程。",
+          "manual": true,
+          "courses": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "second-class",
+      "title": "第二课堂",
+      "shortTitle": "二课",
+      "subtitle": "创新创业训练与课外实践",
+      "required": 4,
+      "min": 4,
+      "max": 4,
+      "accent": "#be123c",
+      "modules": [
+        {
+          "id": "innovation-training",
+          "title": "创新创业训练计划",
+          "required": 4.0,
+          "min": 4.0,
+          "max": 4.0,
+          "mode": "sum",
+          "rule": "共 4 学分",
+          "note": "原页面显示 4.00，但未提供可逐门勾选的课程清单；请按实际项目手动添加或记入。",
+          "manual": true,
+          "courses": [],
+          "children": []
+        }
+      ]
+    }
+  ]
+};
+    const STORAGE_KEY = "nbu-microelectronics-2025-plan-tracker-v1";
+    const STATUS_LABELS = { none: "未处理", selected: "已选", completed: "已修", planned: "计划" };
+    const VALID_STATUSES = new Set(["none", "selected", "completed", "planned"]);
+    if (!PLAN) throw new Error("培养方案数据未加载。");
+
+    const nf = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 1 });
+    const toArray = (value) => value == null ? [] : Array.isArray(value) ? value : [value];
+    const round = (value) => Math.round((Number(value) + Number.EPSILON) * 10) / 10;
+    const fmt = (value) => nf.format(round(value || 0));
+    const escapeHtml = (value) => String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+
+    function emptyState() {
+      return {
+        version: 1,
+        statuses: {},
+        customCourses: {},
+        ui: {
+          expandedMap: [],
+          selectedNode: "ideological"
+        },
+        updatedAt: null
+      };
+    }
+
+    function sanitizeState(candidate) {
+      const base = emptyState();
+      if (!candidate || typeof candidate !== "object") return base;
+      if (candidate.statuses && typeof candidate.statuses === "object") {
+        for (const [key, value] of Object.entries(candidate.statuses)) {
+          if (VALID_STATUSES.has(value) && value !== "none") base.statuses[key] = value;
+        }
+      }
+      if (candidate.customCourses && typeof candidate.customCourses === "object") {
+        for (const [nodeId, courses] of Object.entries(candidate.customCourses)) {
+          const safe = toArray(courses)
+            .filter((course) => course && typeof course === "object")
+            .map((course, index) => {
+              const credits = Number(course.credits);
+              return {
+                id: String(course.id || `manual:${nodeId}:${Date.now()}:${index}`),
+                name: String(course.name || "手动课程").slice(0, 100),
+                credits: Number.isFinite(credits)
+                  ? Math.min(30, Math.max(0.5, round(credits)))
+                  : 1
+              };
+            });
+          if (safe.length) base.customCourses[nodeId] = safe;
+        }
+      }
+      if (toArray(candidate.ui?.expandedMap).length) {
+        base.ui.expandedMap = candidate.ui.expandedMap.filter((id) => typeof id === "string");
+      }
+      if (typeof candidate.ui?.selectedNode === "string") {
+        base.ui.selectedNode = candidate.ui.selectedNode;
+      }
+      base.updatedAt = typeof candidate.updatedAt === "string" ? candidate.updatedAt : null;
+      return base;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? sanitizeState(JSON.parse(raw)) : emptyState();
+      } catch {
+        return emptyState();
+      }
+    }
+
+    let state = loadState();
+    let metricsCache = new Map();
+    let contributionCache = new Map();
+    let toastTimer = null;
+    const ui = { query: "", status: "all", semester: "all", selectedNode: null, scrollToPanel: false };
+
+    const platforms = toArray(PLAN.platforms);
+    const nodeMap = new Map();
+    const allNodes = [];
+    const builtinCourses = [];
+    const byCode = new Map();
+    let courseMap = new Map();
+
+    let expandedTree = new Set(toArray(state.ui?.expandedMap));
+
+    function registerNode(node, platform, depth = 0, parent = null) {
+      node.courses = toArray(node.courses);
+      node.children = toArray(node.children);
+      node.platformId = platform.id;
+      node.platformColor = platform.accent;
+      node.depth = depth;
+      node.parentId = parent?.id || null;
+      nodeMap.set(node.id, node);
+      allNodes.push(node);
+      node.courses.forEach((course, index) => {
+        const runtime = {
+          ...course,
+          id: `builtin:${node.id}:${course.code || index}:${index}`,
+          nodeId: node.id,
+          platformId: platform.id,
+          custom: false
+        };
+        course._runtime = runtime;
+        builtinCourses.push(runtime);
+        if (runtime.code) {
+          if (!byCode.has(runtime.code)) byCode.set(runtime.code, []);
+          byCode.get(runtime.code).push(runtime);
+        }
+      });
+      node.children.forEach((child) => registerNode(child, platform, depth + 1, node));
+    }
+
+    platforms.forEach((platform) => {
+      platform.isPlatform = true;
+      platform.courses = [];
+      platform.children = toArray(platform.modules);
+      platform.mode = "sum";
+      platform.min = Number(platform.required || 0);
+      platform.max = Number(platform.required || Infinity);
+      platform.children.forEach((module) => registerNode(module, platform, 0, platform));
+    });
+
+    if (!expandedTree.size) {
+      platforms.forEach((platform) => expandedTree.add(platform.id));
+      allNodes.filter((node) => toArray(node.children).length).forEach((node) => expandedTree.add(node.id));
+    }
+
+    ui.selectedNode = (
+      state.ui?.selectedNode &&
+      (nodeMap.has(state.ui.selectedNode) || platforms.some((platform) => platform.id === state.ui.selectedNode))
+    )
+      ? state.ui.selectedNode
+      : "ideological";
+    ensurePathOpen(entityById(ui.selectedNode));
+
+    const planRoot = {
+      id: "root",
+      title: PLAN.meta.title,
+      isRoot: true,
+      mode: "sum",
+      min: Number(PLAN.meta.requiredCredits),
+      max: Number(PLAN.meta.requiredCredits),
+      required: Number(PLAN.meta.requiredCredits),
+      courses: [],
+      children: platforms
+    };
+
+    function customCourses(node) {
+      return toArray(state.customCourses[node.id]);
+    }
+
+    function rebuildCourseMap() {
+      courseMap = new Map(builtinCourses.map((course) => [course.id, course]));
+      allNodes.forEach((node) => {
+        customCourses(node).forEach((course) => {
+          courseMap.set(course.id, {
+            ...course,
+            nodeId: node.id,
+            platformId: node.platformId,
+            code: "",
+            college: "",
+            assessment: "",
+            core: "",
+            semester: "",
+            nature: "",
+            custom: true
+          });
+        });
+      });
+    }
+
+    function ownCourses(node) {
+      return [
+        ...toArray(node.courses).map((course) => course._runtime),
+        ...customCourses(node).map((course) => courseMap.get(course.id))
+      ].filter(Boolean);
+    }
+
+    function allCourses(node) {
+      return [...ownCourses(node), ...toArray(node.children).flatMap(allCourses)];
+    }
+
+    function getStatus(course) {
+      return state.statuses[course.id] || "none";
+    }
+
+    function setStatus(course, requested) {
+      const status = VALID_STATUSES.has(requested) ? requested : "none";
+      const targets = course.code && byCode.has(course.code) ? byCode.get(course.code) : [course];
+      targets.forEach((target) => {
+        if (status === "none") delete state.statuses[target.id];
+        else state.statuses[target.id] = status;
+      });
+      saveState();
+      renderApp();
+    }
+
+    function statusesFor(kind) {
+      if (kind === "completed") return new Set(["completed"]);
+      if (kind === "active") return new Set(["completed", "selected"]);
+      return new Set(["completed", "selected", "planned"]);
+    }
+
+    function mergeCredits(target, source) {
+      source.forEach((credit, key) => {
+        target.set(key, Math.max(Number(target.get(key) || 0), Number(credit || 0)));
+      });
+    }
+
+    function capMap(map, maximum) {
+      let used = 0;
+      const capped = new Map();
+      for (const [key, credit] of map.entries()) {
+        if (used + 0.001 >= maximum) break;
+        const take = Math.min(Number(credit || 0), maximum - used);
+        if (take <= 0) continue;
+        capped.set(key, round(take));
+        used = round(used + take);
+      }
+      return { map: capped, value: round(used) };
+    }
+
+    function contribution(node, included, kind) {
+      const key = `${kind}:${node.id}`;
+      if (contributionCache.has(key)) return contributionCache.get(key);
+      const direct = new Map();
+      ownCourses(node).forEach((course) => {
+        if (!included.has(getStatus(course))) return;
+        const identity = course.code ? `code:${course.code}` : `id:${course.id}`;
+        direct.set(identity, Math.max(Number(direct.get(identity) || 0), Number(course.credits || 0)));
+      });
+      const combined = new Map();
+      mergeCredits(combined, direct);
+      if (node.mode === "choice") {
+        let best = { raw: 0, effective: 0, map: new Map() };
+        toArray(node.children).forEach((child) => {
+          const next = contribution(child, included, kind);
+          if (next.effective > best.effective || (next.effective === best.effective && next.raw > best.raw)) {
+            best = next;
+          }
+        });
+        mergeCredits(combined, best.map);
+      } else {
+        toArray(node.children).forEach((child) => {
+          mergeCredits(combined, contribution(child, included, kind).map);
+        });
+      }
+      const raw = round([...combined.values()].reduce((sum, credit) => sum + credit, 0));
+      const capped = capMap(combined, Number(node.max ?? node.required ?? Infinity));
+      const result = { raw, effective: capped.value, map: capped.map };
+      contributionCache.set(key, result);
+      return result;
+    }
+
+    function metrics(node) {
+      if (metricsCache.has(node.id)) return metricsCache.get(node.id);
+      const completed = contribution(node, statusesFor("completed"), "completed");
+      const active = contribution(node, statusesFor("active"), "active");
+      const forecast = contribution(node, statusesFor("forecast"), "forecast");
+      const completedValue = completed.effective;
+      const activeValue = Math.max(completedValue, active.effective);
+      const forecastValue = Math.max(activeValue, forecast.effective);
+      const min = Number(node.min ?? node.required ?? 0);
+      const max = Number(node.max ?? node.required ?? 0);
+      const result = {
+        completed: completedValue,
+        selected: round(activeValue - completedValue),
+        planned: round(forecastValue - activeValue),
+        active: activeValue,
+        forecast: forecastValue,
+        raw: forecast.raw,
+        min,
+        max,
+        required: Number(node.required ?? max),
+        percent: max > 0 ? Math.min(100, forecastValue / max * 100) : 0,
+        complete: forecastValue + 0.001 >= min
+      };
+      metricsCache.set(node.id, result);
+      return result;
+    }
+
+    function choiceConflicts(node) {
+      if (node.mode !== "choice") return 0;
+      return toArray(node.children).filter((child) => metrics(child).forecast > 0).length;
+    }
+
+    function saveState() {
+      state.updatedAt = new Date().toISOString();
+      state.ui.expandedMap = [...expandedTree];
+      state.ui.selectedNode = ui.selectedNode;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function hasFilters() {
+      return Boolean(ui.query.trim()) || ui.status !== "all" || ui.semester !== "all";
+    }
+
+    function renderSummary() {
+      const total = metrics(planRoot);
+      const required = Number(PLAN.meta.requiredCredits);
+      document.getElementById("totalForecast").textContent = fmt(total.forecast);
+      document.getElementById("completedValue").textContent = fmt(total.completed);
+      document.getElementById("selectedValue").textContent = fmt(total.selected);
+      document.getElementById("plannedValue").textContent = fmt(total.planned);
+      document.getElementById("remainingValue").textContent = fmt(Math.max(0, required - total.forecast));
+      document.getElementById("doneBar").style.width = `${required ? total.completed / required * 100 : 0}%`;
+      document.getElementById("selectedBar").style.width = `${required ? total.selected / required * 100 : 0}%`;
+      document.getElementById("plannedBar").style.width = `${required ? total.planned / required * 100 : 0}%`;
+    }
+
+    function statusButtons(course) {
+      const current = getStatus(course);
+      return `
+        <button type="button" class="${current === "completed" ? "active" : ""}" data-action="status" data-status="completed" aria-pressed="${current === "completed"}">已修</button>
+        <button type="button" class="${current === "selected" ? "active" : ""}" data-action="status" data-status="selected" aria-pressed="${current === "selected"}">已选</button>
+        <button type="button" class="${current === "planned" ? "active" : ""}" data-action="status" data-status="planned" aria-pressed="${current === "planned"}">计划</button>
+        <button type="button" class="clear" data-action="clear" aria-label="清除 ${escapeHtml(course.name)} 的状态">清除</button>
+        ${course.custom ? `<button type="button" class="delete-course" data-action="delete-course" title="删除手动课程" aria-label="删除 ${escapeHtml(course.name)}">×</button>` : ""}
+      `;
+    }
+
+    function renderCourse(course) {
+      const status = getStatus(course);
+      const search = [course.name, course.code, course.college, course.semester, course.nature, course.core]
+        .filter(Boolean).join(" ").toLowerCase();
+      const meta = [
+        course.code ? `<span class="course-code">${escapeHtml(course.code)}</span>` : "",
+        `<span>${escapeHtml(course.semester || "学期待定")}</span>`,
+        course.nature ? `<span>${escapeHtml(course.nature)}</span>` : "",
+        course.core ? `<span>${escapeHtml(course.core)}</span>` : "",
+        course.assessment ? `<span>${escapeHtml(course.assessment)}</span>` : "",
+        course.college ? `<span>${escapeHtml(course.college)}</span>` : ""
+      ].filter(Boolean).join("");
+      return `
+        <article class="course" data-course-id="${escapeHtml(course.id)}" data-status="${status}" data-search="${escapeHtml(search)}" data-semester="${escapeHtml(course.semester || "")}">
+          <div class="course-info">
+            <div class="course-title">
+              <span title="${escapeHtml(course.name)}">${escapeHtml(course.name)}</span>
+              ${course.custom ? '<span class="manual-tag">手动</span>' : ""}
+            </div>
+            <div class="course-meta">${meta}</div>
+          </div>
+          <div class="course-credit"><strong>${fmt(course.credits)}</strong><span>学分</span></div>
+          <div class="course-status-wrap">
+            <span class="course-status-label">设置课程状态</span>
+            <div class="course-status" role="group" aria-label="设置 ${escapeHtml(course.name)} 的状态">${statusButtons(course)}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderManual(node) {
+      return `
+        <div class="manual-actions">
+          <button class="text-button" type="button" data-action="toggle-manual" data-node-id="${escapeHtml(node.id)}">＋ 手动添加课程</button>
+        </div>
+        <form class="manual-form" data-manual-form="${escapeHtml(node.id)}" hidden>
+          <label><span class="sr-only">课程名称</span><input class="field" name="name" maxlength="100" placeholder="课程名称" required></label>
+          <label><span class="sr-only">学分</span><input class="field" name="credits" type="number" min="0.5" max="30" step="0.5" value="2" required></label>
+          <label><span class="sr-only">状态</span><select class="field" name="status"><option value="none">未处理</option><option value="completed">已修</option><option value="selected">已选</option><option value="planned">计划</option></select></label>
+          <button class="btn primary" type="submit">添加</button>
+        </form>
+      `;
+    }
+
+    function entityById(id) {
+      if (id === "root") return planRoot;
+      return nodeMap.get(id) || platforms.find((platform) => platform.id === id) || null;
+    }
+
+    function childrenOf(entity) {
+      if (entity?.isRoot) return platforms;
+      return platforms.includes(entity) ? toArray(entity.modules) : toArray(entity.children);
+    }
+
+    function parentOf(entity) {
+      if (!entity?.parentId) return null;
+      return entityById(entity.parentId);
+    }
+
+    function pathFor(entity) {
+      const path = [];
+      let current = entity;
+      while (current) {
+        path.unshift(current);
+        const parent = parentOf(current);
+        if (!parent) break;
+        current = parent;
+      }
+      return path;
+    }
+
+    function ensurePathOpen(entity) {
+      if (!entity) return;
+      let current = entity;
+      while (current) {
+        expandedTree.add(current.id);
+        current = parentOf(current);
+      }
+    }
+
+    function renderTreeBranch(entity, color, depth) {
+      const children = childrenOf(entity);
+      const current = metrics(entity);
+      const isOpen = expandedTree.has(entity.id);
+      const selected = ui.selectedNode === entity.id;
+      return `
+        <div class="tree-branch ${isOpen ? "is-open" : ""}" data-tree-branch="${escapeHtml(entity.id)}">
+          <div class="tree-row ${selected ? "selected" : ""}" style="--tree-color:${escapeHtml(color)}">
+            ${children.length ? `
+              <button class="tree-toggle" type="button" data-tree-toggle="${escapeHtml(entity.id)}" aria-label="${isOpen ? "收起" : "展开"} ${escapeHtml(entity.title)}" aria-expanded="${isOpen}">
+                <span class="tree-chevron">⌄</span>
+              </button>
+            ` : '<span class="tree-toggle placeholder">⌄</span>'}
+            <button class="tree-select" type="button" data-tree-select="${escapeHtml(entity.id)}" aria-current="${selected ? "true" : "false"}">
+              <span class="tree-label">
+                <span class="tree-label-dot ${current.complete && current.forecast > 0 ? "complete" : current.forecast > 0 ? "partial" : ""}"></span>
+                <span>${escapeHtml(entity.title)}</span>
+              </span>
+            </button>
+            <span class="tree-value">${fmt(current.forecast)} / ${fmt(entity.required)}</span>
+            <span class="tree-mini-progress"><span data-active="${current.percent > 0}" style="width:${current.percent}%"></span></span>
+          </div>
+          ${children.length ? `
+            <div class="tree-children">
+              ${children.map((child) => renderTreeBranch(child, color, depth + 1)).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderTree() {
+      document.getElementById("planTree").innerHTML = `
+        <div class="tree-root">
+          <span class="tree-root-icon">树</span>
+          <span>2025级微电子科学与工程 · 培养方案</span>
+        </div>
+        ${platforms.map((platform) => renderTreeBranch(platform, platform.accent, 0)).join("")}
+      `;
+    }
+
+    function detailRule(entity, current) {
+      if (entity.isRoot) return `培养方案总要求 ${fmt(entity.required)} 学分`;
+      if (entity.isPlatform) return `本平台要求 ${fmt(entity.required)} 学分`;
+      if (entity.rule) return entity.rule;
+      if (entity.min === entity.max) return `要求 ${fmt(entity.required)} 学分`;
+      return `要求 ${fmt(entity.min)}–${fmt(entity.max)} 学分`;
+    }
+
+    function renderChildCards(children, color) {
+      if (!children.length) return "";
+      return `
+        <div class="child-grid">
+          ${children.map((child) => {
+            const current = metrics(child);
+            return `
+              <button class="child-card" type="button" data-tree-select="${escapeHtml(child.id)}" style="--detail-color:${escapeHtml(color)}">
+                <span class="child-card-title">
+                  <span>${escapeHtml(child.title)}</span>
+                  <span>${fmt(current.forecast)} / ${fmt(child.required)}</span>
+                </span>
+                ${renderStatusBar(current, "child-card-bar")}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderDetail() {
+      let entity = entityById(ui.selectedNode);
+      if (!entity) {
+        entity = nodeMap.get("ideological") || platforms[0];
+        ui.selectedNode = entity?.id;
+      }
+      if (!entity) {
+        document.getElementById("detailContent").innerHTML = "";
+        return;
+      }
+
+      const platform = platforms.includes(entity)
+        ? entity
+        : platforms.find((item) => item.id === entity.platformId) || platforms[0];
+      const color = platform?.accent || "#0f5a57";
+      const current = metrics(entity);
+      const children = childrenOf(entity);
+      const direct = platforms.includes(entity) ? [] : ownCourses(entity);
+      const path = pathFor(entity);
+      const totalCourses = platforms.includes(entity) ? allCourses(entity).length : allCourses(entity).length;
+      const warnings = [];
+      if (current.raw > current.max + 0.001) {
+        warnings.push(`当前记录 ${fmt(current.raw)} 学分，超过上限 ${fmt(current.max)}，计算按上限计入。`);
+      }
+      if (choiceConflicts(entity) > 1) {
+        warnings.push("多个选项组均有记录，当前采用预计学分较高的一组。");
+      }
+
+      document.getElementById("detailContent").innerHTML = `
+        <article class="detail-card" style="--detail-color:${escapeHtml(color)}">
+          <header class="detail-head">
+            <div class="breadcrumbs">
+              ${path.map((item, index) => `
+                <span>${escapeHtml(item.title)}</span>${index < path.length - 1 ? "<span>›</span>" : ""}
+              `).join("")}
+            </div>
+            <div class="detail-title-line">
+              <div>
+                <h2 class="detail-title">${escapeHtml(entity.title)}</h2>
+                <div class="detail-rule">${escapeHtml(detailRule(entity, current))}</div>
+              </div>
+              <div class="detail-progress-number">
+                <strong>${fmt(current.forecast)}</strong>
+                <span>/ ${fmt(entity.required)} 学分</span>
+              </div>
+            </div>
+            <div class="detail-meter"><span data-active="${current.percent > 0}" style="width:${current.percent}%"></span></div>
+            <div class="detail-stats">
+              <div class="detail-stat"><span>已修</span><strong>${fmt(current.completed)} 学分</strong></div>
+              <div class="detail-stat"><span>已选</span><strong>${fmt(current.selected)} 学分</strong></div>
+              <div class="detail-stat"><span>课程条目</span><strong>${totalCourses} 门</strong></div>
+            </div>
+          </header>
+          <div class="detail-body">
+            ${entity.note ? `<p class="detail-note">${escapeHtml(entity.note)}</p>` : ""}
+            ${warnings.map((warning) => `<p class="module-warning">${escapeHtml(warning)}</p>`).join("")}
+            ${renderChildCards(children, color)}
+            ${direct.length ? `
+              <div class="course-columns"><span>课程与课程信息</span><span>学分</span><span>课程状态</span></div>
+              <div class="course-list">${direct.map(renderCourse).join("")}</div>
+            ` : ""}
+            ${!direct.length && !children.length ? `
+              <div class="empty">原培养方案没有提供课程清单，可在下方手动添加。</div>
+            ` : ""}
+            ${platforms.includes(entity) ? "" : renderManual(entity)}
+          </div>
+        </article>
+      `;
+    }
+
+    function buildMindmapLayout() {
+      const positions = new Map();
+      const edges = [];
+      let leafIndex = 0;
+      let maxDepth = 0;
+
+      function walk(entity, depth, parent) {
+        maxDepth = Math.max(maxDepth, depth);
+        const children = (entity.isRoot || expandedTree.has(entity.id))
+          ? childrenOf(entity)
+          : [];
+        let y;
+        if (children.length) {
+          const childPositions = children.map((child) => walk(child, depth + 1, entity));
+          y = (childPositions[0] + childPositions[childPositions.length - 1]) / 2;
+        } else {
+          y = 42 + leafIndex * 90;
+          leafIndex += 1;
+        }
+        const width = entity.isRoot ? 190 : depth === 1 ? 205 : depth === 2 ? 210 : 205;
+        const x = 32 + depth * 218;
+        positions.set(entity.id, { entity, x, y, width, depth });
+        if (parent) edges.push([parent, entity]);
+        return y;
+      }
+
+      walk(planRoot, 0, null);
+      const treeHeight = 42 + Math.max(1, leafIndex) * 90 + 24;
+      const panelX = 32 + (maxDepth + 1) * 218;
+      return { positions, edges, maxDepth, treeHeight, panelX };
+    }
+
+    function nodeMeta(entity, current) {
+      if (entity.isRoot) return `${platforms.length} 个平台 · ${fmt(current.forecast)} / ${fmt(entity.required)} 学分`;
+      if (entity.isPlatform) return `${toArray(entity.modules).length} 个板块 · ${fmt(current.forecast)} / ${fmt(entity.required)} 学分`;
+      const children = childrenOf(entity);
+      if (children.length) return `${children.length} 个子板块 · ${fmt(current.forecast)} / ${fmt(entity.required)} 学分`;
+      return `${ownCourses(entity).length} 门课程 · ${fmt(current.forecast)} / ${fmt(entity.required)} 学分`;
+    }
+
+    function renderStatusBar(current, className) {
+      const denominator = Number(current.max || current.required || 0);
+      const percent = (value) => denominator > 0
+        ? Math.min(100, Math.max(0, Number(value || 0) / denominator * 100))
+        : 0;
+      return `
+        <span class="${className}" role="img" aria-label="已修 ${fmt(current.completed)} 学分，已选 ${fmt(current.selected)} 学分，计划 ${fmt(current.planned)} 学分">
+          <span class="bar-completed" data-active="${current.completed > 0}" style="width:${percent(current.completed)}%"></span>
+          <span class="bar-selected" data-active="${current.selected > 0}" style="width:${percent(current.selected)}%"></span>
+          <span class="bar-planned" data-active="${current.planned > 0}" style="width:${percent(current.planned)}%"></span>
+        </span>
+      `;
+    }
+
+    function renderMindNode(position) {
+      const { entity, x, y, width, depth } = position;
+      const current = metrics(entity);
+      const children = childrenOf(entity);
+      const collapsed = !entity.isRoot && children.length > 0 && !expandedTree.has(entity.id);
+      const selected = ui.selectedNode === entity.id;
+      const kind = entity.isRoot
+        ? "培养方案"
+        : entity.isPlatform
+          ? "课程平台"
+          : children.length
+            ? "课程板块"
+            : "课程组";
+      return `
+        <div
+          class="mind-node ${entity.isRoot ? "root" : entity.isPlatform ? "platform" : "node"} ${collapsed ? "collapsed" : ""} ${selected ? "selected" : ""}"
+          data-mind-node="${escapeHtml(entity.id)}"
+          data-depth="${depth}"
+          style="left:${x}px;top:${y}px;width:${width}px;--node-color:${escapeHtml(entity.isRoot ? "#183b4b" : entity.isPlatform ? entity.accent : platforms.find((platform) => platform.id === entity.platformId)?.accent || "#0f5a57")}"
+        >
+          ${children.length && !entity.isRoot ? `
+            <button class="mind-node-toggle" type="button" data-map-toggle="${escapeHtml(entity.id)}" aria-label="${collapsed ? "展开" : "收起"} ${escapeHtml(entity.title)}" aria-expanded="${!collapsed}">
+              <span class="tree-chevron">⌄</span>
+            </button>
+          ` : ""}
+          <button class="mind-node-select" type="button" data-map-select="${escapeHtml(entity.id)}">
+            <span class="mind-node-kicker">${kind}</span>
+            <span class="mind-node-title">${escapeHtml(entity.title)}</span>
+            <span class="mind-node-meta">${escapeHtml(nodeMeta(entity, current))}</span>
+            ${renderStatusBar(current, "mind-node-progress")}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMapCoursePanel(entity, panelX, panelTop) {
+      const platform = entity.isRoot
+        ? platforms[0]
+        : platforms.includes(entity)
+          ? entity
+          : platforms.find((item) => item.id === entity.platformId) || platforms[0];
+      const color = platform?.accent || "#0f5a57";
+      const current = metrics(entity);
+      const path = pathFor(entity);
+      const children = childrenOf(entity);
+      const direct = entity.isRoot || entity.isPlatform ? [] : ownCourses(entity);
+      const warnings = [];
+      if (current.raw > current.max + 0.001) {
+        warnings.push(`当前记录 ${fmt(current.raw)} 学分，超过上限 ${fmt(current.max)}，计算按上限计入。`);
+      }
+      if (choiceConflicts(entity) > 1) {
+        warnings.push("多个选项组均有记录，当前采用预计学分较高的一组。");
+      }
+      const panel = document.getElementById("coursePanel");
+      panel.style.left = `${panelX}px`;
+      panel.style.top = `${panelTop}px`;
+      panel.style.setProperty("--panel-color", color);
+      panel.innerHTML = `
+        <header class="course-panel-head">
+          <div class="breadcrumbs">
+            ${path.map((item, index) => `
+              <span>${escapeHtml(item.title)}</span>${index < path.length - 1 ? "<span>›</span>" : ""}
+            `).join("")}
+          </div>
+          <div class="course-panel-title-line">
+            <div>
+              <h2>${escapeHtml(entity.title)}</h2>
+              <div class="course-panel-rule">${escapeHtml(detailRule(entity, current))}</div>
+            </div>
+            <div class="course-panel-value">
+              <strong>${fmt(current.forecast)}</strong>
+              <span>/ ${fmt(entity.required)} 学分</span>
+            </div>
+          </div>
+          ${renderStatusBar(current, "course-panel-progress")}
+        </header>
+        <div class="course-panel-body">
+          ${entity.note ? `<p class="detail-note">${escapeHtml(entity.note)}</p>` : ""}
+          ${warnings.map((warning) => `<p class="module-warning">${escapeHtml(warning)}</p>`).join("")}
+          ${renderChildCards(children, color)}
+          ${direct.length ? `
+            <div class="course-columns"><span>课程与课程信息</span><span>学分</span><span>课程状态</span></div>
+            <div class="course-list">${direct.map(renderCourse).join("")}</div>
+          ` : ""}
+          ${!direct.length && !children.length ? `
+            <div class="empty">原培养方案没有提供课程清单，可在下方手动添加。</div>
+          ` : ""}
+          ${entity.isRoot || entity.isPlatform ? "" : renderManual(entity)}
+        </div>
+      `;
+    }
+
+    function drawMindmapLinks(layout, panelTop) {
+      const selected = entityById(ui.selectedNode) || planRoot;
+      const selectedPosition = layout.positions.get(selected.id) || layout.positions.get("root");
+      const selectedPath = new Set(pathFor(selected).map((entity) => entity.id));
+      const canvasWidth = layout.panelX + 580;
+      const canvasHeight = Math.max(layout.treeHeight, panelTop + 690, 720);
+      const svg = document.getElementById("mindmapLinks");
+      svg.setAttribute("viewBox", `0 0 ${canvasWidth} ${canvasHeight}`);
+
+      const paths = layout.edges.map(([parent, child]) => {
+        const from = layout.positions.get(parent.id);
+        const to = layout.positions.get(child.id);
+        if (!from || !to) return "";
+        const startX = from.x + from.width;
+        const startY = from.y + 38;
+        const endX = to.x - 1;
+        const endY = to.y + 38;
+        const middleX = (startX + endX) / 2;
+        const highlighted = selectedPath.has(parent.id) && selectedPath.has(child.id);
+        return `<path class="${highlighted ? "selected-path" : ""}" style="--path-color:${escapeHtml(parent.isRoot ? "#183b4b" : parent.isPlatform ? parent.accent : platforms.find((platform) => platform.id === parent.platformId)?.accent || "#0f5a57")}" d="M ${startX} ${startY} C ${middleX} ${startY}, ${middleX} ${endY}, ${endX} ${endY}" />`;
+      });
+
+      if (selectedPosition) {
+        const startX = selectedPosition.x + selectedPosition.width;
+        const startY = selectedPosition.y + 38;
+        const endX = layout.panelX - 2;
+        const endY = panelTop + 92;
+        const middleX = (startX + endX) / 2;
+        paths.push(`<path class="panel-path" style="--path-color:${escapeHtml(
+          selected.isRoot
+            ? "#183b4b"
+            : selected.isPlatform
+              ? selected.accent
+              : platforms.find((platform) => platform.id === selected.platformId)?.accent || "#0f5a57"
+        )}" d="M ${startX} ${startY} C ${middleX} ${startY}, ${middleX} ${endY}, ${endX} ${endY}" />`);
+      }
+      svg.innerHTML = paths.join("");
+    }
+
+    function renderMindmap() {
+      const layout = buildMindmapLayout();
+      let selected = entityById(ui.selectedNode) || planRoot;
+      if (!layout.positions.has(selected.id)) {
+        selected = planRoot;
+        ui.selectedNode = selected.id;
+      }
+      const selectedPosition = layout.positions.get(selected.id);
+      const panelTop = Math.max(28, selectedPosition.y - 86);
+      const canvasWidth = layout.panelX + 580;
+      const canvasHeight = Math.max(layout.treeHeight, panelTop + 690, 720);
+      const canvas = document.getElementById("mindmapCanvas");
+      canvas.style.width = `${canvasWidth}px`;
+      canvas.style.height = `${canvasHeight}px`;
+      document.getElementById("mindmapNodes").innerHTML = [...layout.positions.values()].map(renderMindNode).join("");
+      renderMapCoursePanel(selected, layout.panelX, panelTop);
+      drawMindmapLinks(layout, panelTop);
+    }
+
+    function updateStatusCounts() {
+      const counts = { all: 0, none: 0, completed: 0, selected: 0, planned: 0 };
+      courseMap.forEach((course) => {
+        counts.all += 1;
+        counts[getStatus(course)] = (counts[getStatus(course)] || 0) + 1;
+      });
+      document.querySelectorAll("[data-count]").forEach((element) => {
+        element.textContent = counts[element.dataset.count] ?? 0;
+      });
+    }
+
+    function applyFilters() {
+      const query = ui.query.trim().toLowerCase();
+      const active = hasFilters();
+      document.body.classList.toggle("filtering", active);
+      document.querySelectorAll("[data-filter]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.filter === ui.status);
+      });
+
+      const courses = [...document.querySelectorAll(".course")];
+      courses.forEach((course) => {
+        const matchesQuery = !query || (course.dataset.search || "").includes(query);
+        const matchesStatus = ui.status === "all" || course.dataset.status === ui.status;
+        const matchesSemester = ui.semester === "all" ||
+          (ui.semester === "none" ? !course.dataset.semester : course.dataset.semester === ui.semester);
+        course.classList.toggle("is-filtered-out", !(matchesQuery && matchesStatus && matchesSemester));
+      });
+
+      const visibleCount = courses.filter((course) => !course.classList.contains("is-filtered-out")).length;
+      document.getElementById("resultCount").textContent = active
+        ? `显示 ${visibleCount} / ${courses.length} 门`
+        : `共 ${courses.length} 门课程`;
+      document.getElementById("noResults").classList.toggle("show", active && visibleCount === 0);
+    }
+
+    function updateSemesterOptions() {
+      const select = document.getElementById("semesterFilter");
+      const terms = [...new Set(builtinCourses.map((course) => course.semester).filter(Boolean))].sort();
+      const hasNone = builtinCourses.some((course) => !course.semester);
+      const current = select.value || "all";
+      select.innerHTML = `
+        <option value="all">全部学期</option>
+        ${terms.map((term) => `<option value="${escapeHtml(term)}">${escapeHtml(term)} 学期</option>`).join("")}
+        ${hasNone ? '<option value="none">学期待定</option>' : ""}
+      `;
+      select.value = current;
+    }
+
+    function renderApp() {
+      metricsCache = new Map();
+      contributionCache = new Map();
+      rebuildCourseMap();
+      const scrollY = window.scrollY;
+      const viewport = document.getElementById("mindmapViewport");
+      const mapLeft = viewport?.scrollLeft || 0;
+      const mapTop = viewport?.scrollTop || 0;
+      renderSummary();
+      renderMindmap();
+      updateStatusCounts();
+      applyFilters();
+      requestAnimationFrame(() => {
+        window.scrollTo(0, scrollY);
+        const nextViewport = document.getElementById("mindmapViewport");
+        if (!nextViewport) return;
+        if (ui.scrollToPanel) {
+          const panel = document.getElementById("coursePanel");
+          const selectedNode = document.querySelector(".mind-node.selected");
+          const selectedDepth = Number(selectedNode?.dataset.depth || 0);
+          const targetLeft = selectedDepth <= 1
+            ? Math.max(0, (selectedNode?.offsetLeft || 0) - 32)
+            : Math.max(0, (panel?.offsetLeft || 0) - 20);
+          nextViewport.scrollTo({
+            left: targetLeft,
+            top: mapTop,
+            behavior: "smooth"
+          });
+          ui.scrollToPanel = false;
+        } else {
+          nextViewport.scrollLeft = mapLeft;
+          nextViewport.scrollTop = mapTop;
+        }
+      });
+    }
+
+    function saveAndRender() {
+      saveState();
+      renderApp();
+    }
+
+    function setAllOpen(open) {
+      if (open) {
+        platforms.forEach((platform) => {
+          expandedTree.add(platform.id);
+          toArray(platform.modules).forEach((module) => expandedTree.add(module.id));
+        });
+        allNodes.forEach((node) => expandedTree.add(node.id));
+      } else {
+        expandedTree.clear();
+      }
+      saveAndRender();
+    }
+
+    function addManualCourse(nodeId, data) {
+      const node = nodeMap.get(nodeId);
+      if (!node) return;
+      const name = String(data.get("name") || "").trim().slice(0, 100);
+      const credits = Number(data.get("credits"));
+      const status = String(data.get("status") || "none");
+      if (!name) return showToast("请填写课程名称。");
+      if (!Number.isFinite(credits) || credits < 0.5 || credits > 30) return showToast("学分需在 0.5 到 30 之间。");
+      const id = `manual:${node.id}:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
+      if (!state.customCourses[node.id]) state.customCourses[node.id] = [];
+      state.customCourses[node.id].push({ id, name, credits: round(credits) });
+      if (VALID_STATUSES.has(status) && status !== "none") state.statuses[id] = status;
+      ensurePathOpen(node);
+      saveAndRender();
+      showToast(`已添加“${name}”。`);
+    }
+
+    function deleteManualCourse(courseId) {
+      const course = courseMap.get(courseId);
+      if (!course?.custom) return;
+      if (!window.confirm(`确定删除手动课程“${course.name}”吗？`)) return;
+      state.customCourses[course.nodeId] = customCourses(nodeMap.get(course.nodeId)).filter((item) => item.id !== courseId);
+      if (!state.customCourses[course.nodeId].length) delete state.customCourses[course.nodeId];
+      delete state.statuses[courseId];
+      saveAndRender();
+      showToast("手动课程已删除。");
+    }
+
+    function exportState() {
+      const blob = new Blob([JSON.stringify({ ...state, planTitle: PLAN.meta.title, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `微电子2025培养方案记录-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      showToast("记录已导出。");
+    }
+
+    async function importState(file) {
+      try {
+        state = sanitizeState(JSON.parse(await file.text()));
+        expandedTree = new Set(toArray(state.ui?.expandedMap));
+        ui.selectedNode = (
+          state.ui?.selectedNode &&
+          (nodeMap.has(state.ui.selectedNode) || platforms.some((platform) => platform.id === state.ui.selectedNode))
+        )
+          ? state.ui.selectedNode
+          : "ideological";
+        ensurePathOpen(entityById(ui.selectedNode));
+        saveAndRender();
+        showToast("记录已导入。");
+      } catch {
+        showToast("导入失败：文件格式不正确。");
+      }
+    }
+
+    function resetState() {
+      if (!window.confirm("确定清空所有课程状态和手动课程吗？")) return;
+      state = emptyState();
+      expandedTree = new Set([
+        ...platforms.map((platform) => platform.id),
+        ...allNodes.filter((node) => toArray(node.children).length).map((node) => node.id)
+      ]);
+      ui.selectedNode = "ideological";
+      ensurePathOpen(entityById(ui.selectedNode));
+      localStorage.removeItem(STORAGE_KEY);
+      renderApp();
+      showToast("已重置。");
+    }
+
+    function bindCanvasPanning() {
+      const viewport = document.getElementById("mindmapViewport");
+      let drag = null;
+
+      function clearSelection() {
+        const selection = window.getSelection?.();
+        if (selection && !selection.isCollapsed) selection.removeAllRanges();
+      }
+
+      viewport.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        if (event.pointerType === "touch") return;
+        if (event.target.closest("button, a, input, select, textarea, .mind-node, .course-panel")) return;
+        drag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startLeft: viewport.scrollLeft,
+          startTop: viewport.scrollTop
+        };
+        viewport.setPointerCapture?.(event.pointerId);
+        viewport.classList.add("is-dragging");
+        document.body.classList.add("is-canvas-panning");
+        clearSelection();
+        event.preventDefault();
+      });
+
+      viewport.addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        viewport.scrollLeft = drag.startLeft - (event.clientX - drag.startX);
+        viewport.scrollTop = drag.startTop - (event.clientY - drag.startY);
+        clearSelection();
+        event.preventDefault();
+      });
+
+      function stopDragging(event) {
+        if (!drag || (event && event.pointerId !== drag.pointerId)) return;
+        if (event && viewport.hasPointerCapture?.(drag.pointerId)) {
+          viewport.releasePointerCapture(drag.pointerId);
+        }
+        drag = null;
+        viewport.classList.remove("is-dragging");
+        document.body.classList.remove("is-canvas-panning");
+        clearSelection();
+        requestAnimationFrame(clearSelection);
+        setTimeout(clearSelection, 0);
+      }
+
+      viewport.addEventListener("pointerup", stopDragging);
+      viewport.addEventListener("pointercancel", stopDragging);
+      viewport.addEventListener("lostpointercapture", stopDragging);
+      viewport.addEventListener("selectstart", (event) => {
+        if (drag) event.preventDefault();
+      });
+      viewport.addEventListener("dragstart", (event) => {
+        if (drag) event.preventDefault();
+      });
+    }
+
+    function bindEvents() {
+      document.addEventListener("click", (event) => {
+        const mapToggle = event.target.closest("[data-map-toggle]");
+        if (mapToggle) {
+          const id = mapToggle.dataset.mapToggle;
+          if (expandedTree.has(id)) expandedTree.delete(id);
+          else expandedTree.add(id);
+          saveAndRender();
+          return;
+        }
+
+        const mapSelect = event.target.closest("[data-map-select], [data-tree-select]");
+        if (mapSelect) {
+          ui.selectedNode = mapSelect.dataset.mapSelect || mapSelect.dataset.treeSelect;
+          ensurePathOpen(entityById(ui.selectedNode));
+          ui.scrollToPanel = true;
+          saveAndRender();
+          return;
+        }
+
+        const statusButton = event.target.closest('[data-action="status"]');
+        if (statusButton) {
+          const course = courseMap.get(statusButton.closest(".course")?.dataset.courseId);
+          if (!course) return;
+          const current = getStatus(course);
+          setStatus(course, current === statusButton.dataset.status ? "none" : statusButton.dataset.status);
+          return;
+        }
+
+        const clear = event.target.closest('[data-action="clear"]');
+        if (clear) {
+          const course = courseMap.get(clear.closest(".course")?.dataset.courseId);
+          if (course) setStatus(course, "none");
+          return;
+        }
+
+        const manualToggle = event.target.closest('[data-action="toggle-manual"]');
+        if (manualToggle) {
+          const form = document.querySelector(`[data-manual-form="${CSS.escape(manualToggle.dataset.nodeId)}"]`);
+          if (form) {
+            form.hidden = !form.hidden;
+            if (!form.hidden) form.querySelector('[name="name"]')?.focus();
+          }
+          return;
+        }
+
+        const deleteButton = event.target.closest('[data-action="delete-course"]');
+        if (deleteButton) {
+          deleteManualCourse(deleteButton.closest(".course")?.dataset.courseId);
+          return;
+        }
+
+        const filter = event.target.closest("[data-filter]");
+        if (filter) {
+          ui.status = filter.dataset.filter;
+          applyFilters();
+        }
+      });
+
+      document.addEventListener("submit", (event) => {
+        const form = event.target.closest("[data-manual-form]");
+        if (!form) return;
+        event.preventDefault();
+        addManualCourse(form.dataset.manualForm, new FormData(form));
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (event) => {
+        ui.query = event.target.value;
+        applyFilters();
+      });
+      document.getElementById("semesterFilter").addEventListener("change", (event) => {
+        ui.semester = event.target.value;
+        applyFilters();
+      });
+      document.getElementById("backToTreeButton").addEventListener("click", () => {
+        document.getElementById("mindmapViewport").scrollTo({ left: 0, top: 0, behavior: "smooth" });
+      });
+      document.getElementById("viewCoursesButton").addEventListener("click", () => {
+        const viewport = document.getElementById("mindmapViewport");
+        const panel = document.getElementById("coursePanel");
+        viewport?.scrollTo({ left: Math.max(0, (panel?.offsetLeft || 0) - 20), behavior: "smooth" });
+      });
+      document.getElementById("exportButton").addEventListener("click", exportState);
+      document.getElementById("resetButton").addEventListener("click", resetState);
+      document.getElementById("importButton").addEventListener("click", () => document.getElementById("importFile").click());
+      document.getElementById("importFile").addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        if (file) await importState(file);
+        event.target.value = "";
+      });
+
+      bindCanvasPanning();
+    }
+
+    function init() {
+      document.getElementById("sourceLink").href = PLAN.meta.sourceUrl;
+      rebuildCourseMap();
+      updateSemesterOptions();
+      bindEvents();
+      renderApp();
+    }
+
+    init();
+  </script>
+</body>
+</html>
